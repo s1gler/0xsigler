@@ -59,4 +59,18 @@
       if (event.key === "Escape") setMenu(false);
     });
   }
+
+  var artGrid = document.querySelector(".art-grid");
+  if (artGrid) {
+    var tiles = Array.prototype.slice.call(artGrid.children);
+    for (var i = tiles.length - 1; i > 0; i -= 1) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = tiles[i];
+      tiles[i] = tiles[j];
+      tiles[j] = tmp;
+    }
+    tiles.forEach(function (tile) {
+      artGrid.appendChild(tile);
+    });
+  }
 })();
