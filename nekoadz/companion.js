@@ -36,15 +36,27 @@
   var gifBg = "dark";
   var listedToken = null;
   var GIF_BACKGROUNDS = [
-    { id: "dark", title: "Dark" },
     { id: "95", title: "95" },
-    { id: "matrix", title: "Matrix" },
-    { id: "universe-foam", title: "Universe Foam" },
-    { id: "violet", title: "Violet" },
+    { id: "blanket", title: "Blanket" },
+    { id: "deadred", title: "Deadred" },
+    { id: "bruise", title: "Bruise" },
     { id: "blood", title: "Blood" },
     { id: "bubblegum", title: "Bubblegum" },
+    { id: "damp", title: "Damp" },
+    { id: "dark", title: "Dark" },
+    { id: "ghost-crash", title: "Ghost Crash" },
+    { id: "greige", title: "Greige" },
+    { id: "grey-foam", title: "Grey Foam" },
+    { id: "greyteal", title: "Greyteal" },
+    { id: "matrix", title: "Matrix" },
+    { id: "middlegrey", title: "Middlegrey" },
     { id: "mold", title: "Mold" },
+    { id: "salmon", title: "Salmon" },
+    { id: "universe-foam", title: "Universe Foam" },
+    { id: "violet", title: "Violet" },
   ];
+  var tileBgUrl = "";
+  var tileBgJob = 0;
   var reducedMotion = false;
   try {
     reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -804,6 +816,99 @@
     commitBody(id);
   }
 
+
+  function loadImage(url) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { reject(new Error("bg")); };
+      img.src = url;
+    });
+  }
+
+  function nearestCoverDataUrl(img, destW, destH) {
+    var scale = Math.max(destW / img.naturalWidth, destH / img.naturalHeight);
+    var w = Math.max(1, Math.round(img.naturalWidth * scale));
+    var h = Math.max(1, Math.round(img.naturalHeight * scale));
+    var src = document.createElement("canvas");
+    src.width = img.naturalWidth;
+    src.height = img.naturalHeight;
+    var sctx = src.getContext("2d", { willReadFrequently: true });
+    if (!sctx) return "";
+    sctx.imageSmoothingEnabled = false;
+    sctx.drawImage(img, 0, 0);
+    var srcData = sctx.getImageData(0, 0, src.width, src.height);
+    var scaled = document.createElement("canvas");
+    scaled.width = w;
+    scaled.height = h;
+    var xctx = scaled.getContext("2d");
+    if (!xctx) return "";
+    var out = xctx.createImageData(w, h);
+    var sw = src.width;
+    var sh = src.height;
+    for (var y = 0; y < h; y++) {
+      var sy = Math.min(sh - 1, Math.floor((y / h) * sh));
+      for (var x = 0; x < w; x++) {
+        var sx = Math.min(sw - 1, Math.floor((x / w) * sw));
+        var si = (sy * sw + sx) * 4;
+        var di = (y * w + x) * 4;
+        out.data[di] = srcData.data[si];
+        out.data[di + 1] = srcData.data[si + 1];
+        out.data[di + 2] = srcData.data[si + 2];
+        out.data[di + 3] = srcData.data[si + 3];
+      }
+    }
+    xctx.putImageData(out, 0, 0);
+    var canvas = document.createElement("canvas");
+    canvas.width = destW;
+    canvas.height = destH;
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+    ctx.imageSmoothingEnabled = false;
+    var ox = Math.max(0, Math.floor((w - destW) / 2));
+    var oy = Math.max(0, Math.floor((h - destH) / 2));
+    ctx.drawImage(scaled, -ox, -oy);
+    return canvas.toDataURL("image/png");
+  }
+
+  function refreshTileBackgrounds() {
+    var job = ++tileBgJob;
+    var file = abs("/backgrounds/" + gifBg + ".png");
+    var stage = panelEl && panelEl.querySelector("#toad-coverflow");
+    var dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+    var destW = Math.round(128 * dpr);
+    var destH = Math.round(160 * dpr);
+    loadImage(file)
+      .then(function (img) {
+        if (job !== tileBgJob) return;
+        tileBgUrl = nearestCoverDataUrl(img, destW, destH) || file;
+        applyTileBgUrl(tileBgUrl);
+      })
+      .catch(function () {
+        if (job !== tileBgJob) return;
+        tileBgUrl = file;
+        applyTileBgUrl(tileBgUrl);
+      });
+  }
+
+  function applyTileBgUrl(url) {
+    if (!panelEl || !url) return;
+    var stage = panelEl.querySelector("#toad-coverflow");
+    if (!stage) return;
+    Array.prototype.forEach.call(stage.querySelectorAll(".coverflow-item"), function (btn) {
+      btn.style.backgroundImage = 'url("' + url + '")';
+      btn.style.backgroundSize = "cover";
+      btn.style.backgroundPosition = "center";
+      btn.style.backgroundRepeat = "no-repeat";
+      var img = btn.querySelector(".coverflow-bg");
+      if (img) {
+        img.hidden = true;
+        img.removeAttribute("src");
+      }
+    });
+  }
+
   function ensureCoverflowItems() {
     if (!panelEl) return null;
     var stage = panelEl.querySelector("#toad-coverflow");
@@ -820,9 +925,6 @@
         '" tabindex="-1" aria-label="Select ' +
         companion.name +
         '">' +
-        '<img class="coverflow-bg" alt="" src="' +
-        abs("/backgrounds/" + gifBg + ".png") +
-        '">' +
         '<div class="companion-idle"></div>' +
         "</button>";
     }
@@ -833,6 +935,8 @@
         onTileClick(btn.getAttribute("data-id"), Number(btn.getAttribute("data-index")));
       });
     });
+    if (tileBgUrl) applyTileBgUrl(tileBgUrl);
+    else refreshTileBackgrounds();
     return stage;
   }
 
@@ -953,6 +1057,8 @@
     slotRef = index;
     syncTraitRows();
     renderCoverflow();
+    if (!tileBgUrl) refreshTileBackgrounds();
+    else applyTileBgUrl(tileBgUrl);
     updateSpawnButton();
     updateSummary();
   }
@@ -962,12 +1068,7 @@
     if (!el || !el.id) return;
     if (el.id === "toad-gifbg") {
       gifBg = el.value;
-      var stage = panelEl && panelEl.querySelector("#toad-coverflow");
-      if (stage) {
-        Array.prototype.forEach.call(stage.querySelectorAll(".coverflow-bg"), function (img) {
-          img.src = abs("/backgrounds/" + gifBg + ".png");
-        });
-      }
+      refreshTileBackgrounds();
       updateSummary();
       return;
     }
@@ -1077,7 +1178,9 @@
           }
         }
         if (document.getElementById("oneko")) emitLayers();
+        tileBgUrl = "";
         syncPanel();
+        refreshTileBackgrounds();
         if (tokenStatusEl) tokenStatusEl.textContent = "#" + id + " loaded";
         var tokenSheet = panelEl && panelEl.querySelector("#toad-token-sheet");
         if (tokenSheet && tokenSheet.open) tokenSheet.close();
