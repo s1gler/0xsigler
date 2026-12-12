@@ -140,11 +140,11 @@ main {
 }
 
 .wordmark:hover,
-.wordmark:hover .ox {
+.wordmark:hover .accent {
   color: var(--green);
 }
 
-.ox {
+.accent {
   color: var(--green);
 }
 
@@ -298,7 +298,6 @@ html[data-toad="off"] .knob {
 }
 
 .hero h1,
-.about h2,
 .archive h2 {
   margin: 0;
   font-size: clamp(2.35rem, 6vw, 4.4rem);
@@ -431,10 +430,13 @@ html[data-toad="off"] .knob {
   padding-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 
-.about h2,
 .archive h2 {
   max-width: 16ch;
   margin-bottom: 1rem;
+}
+
+.about .kicker {
+  margin-bottom: 0.85rem;
 }
 
 .about-copy {
@@ -625,7 +627,6 @@ html[data-toad="off"] .knob {
   }
 
   .hero h1,
-  .about h2,
   .archive h2 {
     max-width: 12ch;
   }
