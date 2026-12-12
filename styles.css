@@ -263,81 +263,52 @@ main {
 }
 
 .toad-customize {
-  width: min(calc(100vw - 1rem), 34rem);
-  max-height: min(92dvh, 46rem);
+  width: min(calc(100vw - 0.75rem), 28rem);
+  max-height: min(96dvh, 52rem);
   margin: auto;
   padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: #0c1210;
-  color: var(--text);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+  border: 1px solid #222;
+  border-radius: 1.1rem;
+  background: #000;
+  color: #fff;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
 }
 
 .toad-customize::backdrop {
-  background: rgba(4, 8, 7, 0.72);
+  background: rgba(0, 0, 0, 0.78);
 }
 
-.toad-customize-card {
+.toad-picker-shell {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 1rem 1rem 1.1rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.1rem 0.85rem 1.15rem;
   overflow: auto;
-  max-height: min(92dvh, 46rem);
+  max-height: min(96dvh, 52rem);
 }
 
-.toad-customize-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.toad-customize-kicker {
-  margin: 0;
-  color: var(--green);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.toad-customize h2 {
-  margin: 0.15rem 0 0;
-  font-family: "Superscratchy", Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 400;
-  line-height: 1;
-}
-
-.toad-customize-lede {
-  margin: 0.45rem 0 0;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.4;
-}
-
-.toad-customize-close {
+.toad-picker .toad-customize-close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 40;
   flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid var(--line);
+  border: 1px solid #333;
   border-radius: 0.65rem;
-  background: transparent;
-  color: var(--muted);
+  background: #111;
+  color: #bbb;
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.toad-customize-close:hover {
-  color: var(--text);
-  border-color: rgba(94, 239, 212, 0.45);
-}
-
 .toad-coverflow-wrap {
   position: relative;
+  width: 100%;
 }
 
 .toad-coverflow-nav {
@@ -348,22 +319,17 @@ main {
   width: 2.5rem;
   height: 2.5rem;
   margin-top: -1.25rem;
-  border: 1px solid var(--line);
+  border: 1px solid #2a2a2a;
   border-radius: 0.55rem;
-  background: rgba(16, 22, 20, 0.92);
-  color: var(--text);
+  background: #141414;
+  color: #fff;
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.toad-coverflow-prev {
-  left: 0;
-}
-
-.toad-coverflow-next {
-  right: 0;
-}
+.toad-coverflow-prev { left: 0; }
+.toad-coverflow-next { right: 0; }
 
 @media (min-width: 640px) {
   .toad-coverflow-nav {
@@ -402,7 +368,7 @@ main {
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: 0.85rem;
-  background: #000;
+  background: #111;
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition-property: transform, opacity;
@@ -413,18 +379,31 @@ main {
   padding: 0;
 }
 
-.coverflow-item.is-active {
-  border-color: var(--green);
+.coverflow-item.is-active,
+.coverflow-item.is-spawned {
+  border-color: #d6ff4a;
 }
 
 .coverflow-item.is-spawned {
-  border-color: var(--green);
   box-shadow: 0 0 0 2px rgba(214, 255, 74, 0.35);
+}
+
+.coverflow-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .companion-idle {
   --idle-row: 5;
   --idle-duration: 1.92s;
+  position: relative;
+  z-index: 1;
   width: 7rem;
   height: 7rem;
   image-rendering: pixelated;
@@ -438,12 +417,8 @@ main {
 }
 
 @keyframes companion-idle {
-  from {
-    background-position: 0 calc(var(--idle-row) * -7rem);
-  }
-  to {
-    background-position: -56rem calc(var(--idle-row) * -7rem);
-  }
+  from { background-position: 0 calc(var(--idle-row) * -7rem); }
+  to { background-position: -56rem calc(var(--idle-row) * -7rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -453,11 +428,155 @@ main {
   }
 }
 
-.toad-coverflow-name {
-  margin: -0.15rem 0 0;
+.toad-picker-spawn-row {
+  display: flex;
+  justify-content: center;
+}
+
+.toad-picker-summary {
+  margin: 0;
+  max-width: 22rem;
   text-align: center;
-  color: var(--muted);
+  color: #b8d84a;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.toad-picker-tools,
+.toad-picker-downloads {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: min(100%, 16.5rem);
+}
+
+.toad-picker-tools {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(100%, 22rem);
+  gap: 0.4rem;
+}
+
+.nk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.45rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #2a2a2a;
+  border-radius: 0.7rem;
+  background: #161616;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.toad-picker-tools .nk-btn {
+  flex: 1 1 auto;
+  min-width: 6.4rem;
+}
+
+.toad-picker-downloads .nk-btn {
+  width: 100%;
+}
+
+.nk-btn-primary {
+  background: #d6ff4a;
+  border-color: #d6ff4a;
+  color: #0a0a0a;
+}
+
+.nk-btn-spawn {
+  min-width: 8.5rem;
+}
+
+.toad-picker-help {
+  margin: 0.15rem 0 0;
+  max-width: 18rem;
+  text-align: center;
+  color: #ddd;
+  font-family: var(--display);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.toad-sheet {
+  width: min(calc(100vw - 1.5rem), 22rem);
+  max-height: min(90dvh, 40rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #2a2a2a;
+  border-radius: 1rem;
+  background: #0c0c0c;
+  color: #fff;
+}
+
+.toad-sheet::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.toad-sheet-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1rem;
+  overflow: auto;
+  max-height: min(90dvh, 40rem);
+}
+
+.toad-customize-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.toad-customize-kicker {
+  margin: 0;
+  color: #d6ff4a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toad-customize h2 {
+  margin: 0.15rem 0 0;
+  font-family: var(--display);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.toad-customize-lede {
+  margin: 0.45rem 0 0;
+  color: #9a9a9a;
   font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.toad-sheet .toad-customize-close {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #333;
+  border-radius: 0.65rem;
+  background: transparent;
+  color: #bbb;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .toad-customize-rows {
