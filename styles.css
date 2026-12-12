@@ -221,45 +221,65 @@ main {
 .toad-controls {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
 }
 
-.toad-toggle {
+.toad-tab {
+  display: inline-flex;
+  align-items: stretch;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(16, 22, 20, 0.7);
+  overflow: hidden;
+}
+
+.toad-tab:hover,
+.toad-tab:focus-within {
+  border-color: rgba(94, 239, 212, 0.55);
+}
+
+.toad-toggle,
+.toad-customize-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 2.75rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.45rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(16, 22, 20, 0.7);
+  min-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
 }
 
-.toad-toggle:hover {
-  border-color: rgba(94, 239, 212, 0.55);
+.toad-toggle {
+  padding: 0.3rem 0.65rem 0.3rem 0.45rem;
+  font-size: 0.85rem;
 }
 
 .toad-customize-btn {
-  min-height: 2.75rem;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(16, 22, 20, 0.7);
+  padding: 0.3rem 0.9rem 0.3rem 0.75rem;
   color: var(--muted);
-  font: inherit;
   font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
 }
 
-.toad-customize-btn:hover {
+.toad-customize-btn:hover,
+.toad-customize-btn:focus-visible {
   color: var(--text);
-  border-color: rgba(94, 239, 212, 0.55);
+  background: rgba(94, 239, 212, 0.08);
+}
+
+.toad-toggle:hover,
+.toad-toggle:focus-visible {
+  background: rgba(94, 239, 212, 0.08);
+}
+
+.toad-tab-sep {
+  width: 1px;
+  margin: 0.55rem 0;
+  background: var(--line);
+  flex: none;
 }
 
 .toad-customize {
@@ -1186,12 +1206,12 @@ html[data-toad="off"] .knob {
   }
 
   .toad-toggle {
-    padding-right: 0.45rem;
+    padding-right: 0.5rem;
   }
 
   .toad-customize-btn {
-    padding-left: 0.7rem;
-    padding-right: 0.7rem;
+    padding-left: 0.65rem;
+    padding-right: 0.75rem;
     font-size: 0.72rem;
   }
 
