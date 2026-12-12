@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>0xsigler</title>
+  <meta name="description" content="sigler.eth. Web experiments, browser games, and digital art. Nekoadz is the featured project.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070908">
+  <link rel="canonical" href="https://s1gler.github.io/0xsigler/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/Superscratchy.ttf" as="font" type="font/ttf" crossorigin>
+
+  <meta property="og:title" content="0xsigler">
+  <meta property="og:description" content="Web experiments, browser games, and digital art. Nekoadz is featured.">
+  <meta property="og:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
+  <meta property="og:url" content="https://s1gler.github.io/0xsigler/">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="0xsigler">
+  <meta name="twitter:description" content="Web experiments, browser games, and digital art. Nekoadz is featured.">
+  <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
+  <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
+
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("toad-companion");
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var fine = window.matchMedia("(pointer: fine)").matches;
+        var on = saved === "on" || (saved !== "off" && fine && !reduce);
+        document.documentElement.dataset.toad = on ? "on" : "off";
+      } catch (err) {
+        document.documentElement.dataset.toad = "on";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-bar wrap">
+      <a class="wordmark" href="#top"><span class="ox">0</span>xsigler</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#archive">Archive</a>
+      </nav>
+      <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
+        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+        <span class="toad-toggle-text">Toad</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero wrap" id="top">
+      <p class="eyebrow">sigler.eth</p>
+      <h1>I build small things for the screen.</h1>
+      <p class="lede">Web experiments, browser games, and digital art.</p>
+    </section>
+
+    <section class="feature wrap" id="work" aria-labelledby="nekoadz-title">
+      <div class="feature-copy">
+        <p class="kicker">Featured</p>
+        <h2 class="display" id="nekoadz-title">Nekoadz</h2>
+        <p class="tagline">Small, warty, amphibious creatures that slipped a tyrant's pond and kept walking until they found a cursor to sit beside.</p>
+        <p>A CrypToadz x Neko mashup of 6,969 CC0 desktop companions, each an ERC-721 on Robinhood Chain. Numba Go Up is a tap-and-idle browser arcade game, and Burrow keeps a live leaderboard.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://nekoadz.vercel.app" target="_blank" rel="noopener noreferrer">Explore Nekoadz<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">Play Numba Go Up<span class="sr-only"> (opens in a new tab)</span></a>
+          <a class="btn btn-ghost" href="https://nekoadz.vercel.app/burrow" target="_blank" rel="noopener noreferrer">Burrow<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+
+      <figure class="stage">
+        <img
+          class="stage-swamp"
+          src="media/nekoadz/swamp.jpg"
+          width="1280"
+          height="614"
+          alt="Nekoadz swamp artwork, a neon pond with creatures and wooden signs."
+          fetchpriority="high">
+        <img
+          class="stage-toad"
+          src="media/nekoadz/toad.png"
+          width="432"
+          height="432"
+          alt="A Nekoad, a small green pixel toad.">
+      </figure>
+
+      <figure class="shot">
+        <a href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">
+          <img
+            src="media/nekoadz/numba.jpg"
+            width="1400"
+            height="788"
+            alt="Play Numba Go Up, a neon arcade cabinet in a dark room."
+            decoding="async">
+        </a>
+        <figcaption>Numba Go Up</figcaption>
+      </figure>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <p class="kicker">About</p>
+      <h2 id="about-title">sigler.eth</h2>
+      <div class="about-copy">
+        <p>Also 0xsigler.</p>
+        <p>I build web experiments, browser games, and digital art. The work sits where crypto, tech, and AI meet, and I try to keep it plain, useful, and a little strange.</p>
+      </div>
+    </section>
+
+    <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+      <p class="kicker">Archive</p>
+      <h2 id="archive-title">Earlier NFT work</h2>
+      <p class="section-intro">Three Pupz collections from before the current project.</p>
+
+      <div class="collection-grid">
+        <a class="collection" href="https://opensea.io/collection/based-pupz-1" target="_blank" rel="noopener noreferrer">
+          <img src="images3/Cap_Blue.gif" width="256" height="256" alt="" loading="lazy" decoding="async" class="pixel">
+          <h3>Based Pupz</h3>
+          <p>Pixel pups in loud color. An earlier collection.</p>
+          <span class="go">View on OpenSea <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="collection" href="https://opensea.io/collection/cryptoad-pupz-by-sigler" target="_blank" rel="noopener noreferrer">
+          <img src="images2/a33fbd323bdb7396cbb36ce0a6dec947.webp" width="250" height="250" alt="" loading="lazy" decoding="async" class="pixel">
+          <h3>CrypToad-Pupz</h3>
+          <p>Pups crossed with CrypToadz.</p>
+          <span class="go">View on OpenSea <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="collection" href="https://opensea.io/collection/pupz-editions" target="_blank" rel="noopener noreferrer">
+          <img src="images3/Sold%20Out%20Promo.gif" width="256" height="256" alt="" loading="lazy" decoding="async" class="pixel">
+          <h3>Pupz Editions</h3>
+          <p>Shorter drops, burns, and one-off editions.</p>
+          <span class="go">View on OpenSea <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+
+      <h3 class="subhead">Pieces</h3>
+      <p class="section-intro">A few favorites. Each image links to the original post.</p>
+      <ul class="art-grid">
+        <li>
+          <a href="https://x.com/0xsigler/status/1781435689059438682" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Cap_Blue.gif" width="256" height="256" alt="Blue pixel pup in a bright cap and sunglasses, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1781734142339698805" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Sold%20Out%20Promo.gif" width="256" height="256" alt="Purple pixel pup with a gold tooth, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1814339014142702059" target="_blank" rel="noopener noreferrer">
+            <img src="media/archive/pup1.webp" width="720" height="720" alt="Pup in sunglasses riding a board through blue smoke, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1779998581358776625" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Noctis.gif" width="256" height="256" alt="Dark pixel pup standing in shadow, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1779527733057327492" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/warped.png" width="256" height="256" alt="Glitched pixel landscape in pink, blue, and orange, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1783277950122569995?s=46&amp;t=sE4LZ4Ql4EcGeA7IR3lXwg" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/XPUPY.gif" width="256" height="256" alt="Pink pixel pup grinning, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1785363550396915825?s=46&amp;t=sE4LZ4Ql4EcGeA7IR3lXwg" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Dragic.gif" width="256" height="256" alt="Gray pixel pup with red eyes, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://app.manifold.xyz/br/BurnPupz" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images2/471e7f960b02247efdf9c9991bc3f838.webp" width="500" height="500" alt="Red pixel pup wreathed in flame, on Manifold" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1814350164032708791" target="_blank" rel="noopener noreferrer">
+            <img src="media/archive/pup2.webp" width="720" height="720" alt="Pup with green hair and sunglasses on a board, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1781402180248801778?s=46&amp;t=sE4LZ4Ql4EcGeA7IR3lXwg" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Flashed.gif" width="256" height="256" alt="White line-drawn pixel pup, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://app.manifold.xyz/br/Undead-Pupz" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/undead%20pupz.gif" width="256" height="256" alt="Green undead pixel pup, on Manifold" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://app.manifold.xyz/c/Toad-Pupz" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images2/a33fbd323bdb7396cbb36ce0a6dec947.webp" width="250" height="250" alt="Mint pixel pup with spiral eyes and red shoes, on Manifold" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1781809181000925652?s=46&amp;t=sE4LZ4Ql4EcGeA7IR3lXwg" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Kamt2.gif" width="256" height="256" alt="Orange pixel pup standing in grass, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1781502564405490163?s=46&amp;t=sE4LZ4Ql4EcGeA7IR3lXwg" target="_blank" rel="noopener noreferrer">
+            <img class="pixel" src="images3/Vibez.png" width="256" height="256" alt="Dark pixel pup on a hot pink field, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/0xsigler/status/1814844710898311417" target="_blank" rel="noopener noreferrer">
+            <img src="media/archive/pup3.webp" width="720" height="720" alt="Pup with purple hair and yellow sunglasses on a board, on X" loading="lazy" decoding="async">
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <p class="footer-id">sigler.eth</p>
+      <ul class="footer-links">
+        <li>
+          <a href="https://x.com/0xsigler" target="_blank" rel="noopener noreferrer">X</a>
+        </li>
+        <li>
+          <a href="https://discord.gg/qj5PuVM7xQ" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.27 5.33A17.4 17.4 0 0 0 15 4a.1.1 0 0 0-.1.05c-.18.33-.39.76-.53 1.09a16.4 16.4 0 0 0-4.74 0c-.14-.34-.36-.76-.54-1.09A.1.1 0 0 0 9 4a17.4 17.4 0 0 0-4.27 1.33c-.01 0-.02.01-.03.02C2 9.42 1.25 13.38 1.62 17.3c0 .02.01.04.03.05A17.7 17.7 0 0 0 6.9 20c.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.09.22.17.33.26.04.03.04.09-.01.11-.52.31-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.02.06.03.09.02a17.6 17.6 0 0 0 5.25-2.65c.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95 0-.01-.02-.02-.04-.02ZM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12 0-1.17.84-2.12 1.89-2.12 1.06 0 1.9.96 1.89 2.12 0 1.17-.84 2.12-1.89 2.12Zm6.97 0c-1.03 0-1.89-.95-1.89-2.12 0-1.17.84-2.12 1.89-2.12 1.06 0 1.9.96 1.89 2.12 0 1.17-.83 2.12-1.89 2.12Z"/></svg>
+            Discord
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/s1gler" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.93c.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="oneko.js" defer></script>
+  <script src="site.js" defer></script>
+</body>
+</html>
