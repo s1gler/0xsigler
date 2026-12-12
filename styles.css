@@ -558,6 +558,7 @@ html[data-toad="off"] .knob {
 
 .pixel {
   image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
 
 .site-footer {
