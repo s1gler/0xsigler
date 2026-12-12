@@ -484,13 +484,6 @@
       '<button type="button" class="nk-btn" id="toad-open-traits"><span aria-hidden="true">⚙</span> Customize</button>' +
       '<button type="button" class="nk-btn" id="toad-open-token"><span aria-hidden="true">#</span> Token ID</button>' +
       "</div>" +
-      '<div class="toad-picker-downloads">' +
-      '<a class="nk-btn nk-btn-primary" id="toad-dl-ext" href="https://nekoadz.vercel.app/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↓</span> Download Extension</a>' +
-      '<a class="nk-btn" id="toad-dl-gif" href="https://nekoadz.vercel.app/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↓</span> Download GIF</a>' +
-      '<a class="nk-btn" id="toad-dl-pfp" href="https://nekoadz.vercel.app/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▦</span> PFP</a>' +
-      '<a class="nk-btn" id="toad-post-x" href="https://twitter.com/intent/tweet?text=Nekoadz" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Post on X</a>' +
-      "</div>" +
-      '<p class="toad-picker-help">Unzip, then load the folder as an extension in Chrome, Edge, Brave, or Firefox. No extra add-ons.</p>' +
       "</div>" +
       '<dialog class="toad-sheet" id="toad-traits-sheet">' +
       '<form method="dialog" class="toad-sheet-card">' +

@@ -467,21 +467,14 @@ main {
   text-transform: uppercase;
 }
 
-.toad-picker-tools,
-.toad-picker-downloads {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  width: min(100%, 16.5rem);
-}
-
 .toad-picker-tools {
+  display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
+  align-items: center;
   justify-content: center;
-  width: min(100%, 22rem);
   gap: 0.35rem;
+  width: min(100%, 22rem);
 }
 
 .nk-btn {
@@ -515,10 +508,6 @@ main {
   font-size: 0.78rem;
 }
 
-.toad-picker-downloads .nk-btn {
-  width: 100%;
-}
-
 .nk-btn-primary {
   background: var(--nk-primary);
   border-color: var(--nk-primary);
@@ -532,17 +521,6 @@ main {
 
 .nk-btn-spawn {
   min-width: 8.5rem;
-}
-
-.toad-picker-help {
-  margin: 0.15rem 0 0;
-  max-width: 18rem;
-  text-align: center;
-  color: var(--nk-fg);
-  font-family: var(--display);
-  font-size: 0.72rem;
-  line-height: 1.35;
-  text-transform: uppercase;
 }
 
 .toad-sheet {
