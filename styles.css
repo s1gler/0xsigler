@@ -254,19 +254,17 @@ main {
 }
 
 .toad-toggle {
-  padding: 0.3rem 0.65rem 0.3rem 0.45rem;
-  font-size: 0.85rem;
+  padding: 0.3rem 0.55rem;
 }
 
 .toad-customize-btn {
-  padding: 0.3rem 0.9rem 0.3rem 0.75rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  padding: 0.3rem 0.95rem 0.3rem 0.8rem;
+  color: var(--text);
+  font-size: 0.85rem;
 }
 
 .toad-customize-btn:hover,
 .toad-customize-btn:focus-visible {
-  color: var(--text);
   background: rgba(94, 239, 212, 0.08);
 }
 
@@ -1172,30 +1170,14 @@ html[data-toad="off"] .knob {
     width: 100%;
   }
 
-  .toad-toggle-text {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
   .toad-controls {
     order: 2;
   }
 
-  .toad-toggle {
-    padding-right: 0.5rem;
-  }
-
   .toad-customize-btn {
-    padding-left: 0.65rem;
-    padding-right: 0.75rem;
-    font-size: 0.72rem;
+    padding-left: 0.7rem;
+    padding-right: 0.8rem;
+    font-size: 0.8rem;
   }
 
   .menu-toggle {
