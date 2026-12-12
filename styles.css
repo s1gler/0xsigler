@@ -285,17 +285,9 @@ html[data-toad="off"] .knob {
   padding: clamp(3.2rem, 8vw, 5.5rem) 0 clamp(1.5rem, 4vw, 2.4rem);
 }
 
-.eyebrow,
 .kicker {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.35rem;
   color: var(--teal);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.kicker {
   font-family: var(--display);
   font-weight: 400;
   font-synthesis: none;
@@ -303,7 +295,6 @@ html[data-toad="off"] .knob {
   text-transform: none;
   font-size: clamp(1.35rem, 2vw, 1.7rem);
   line-height: 1;
-  margin-bottom: 0.35rem;
 }
 
 .hero h1,
@@ -334,8 +325,8 @@ html[data-toad="off"] .knob {
 
 .feature {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: 1.5rem 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   align-items: start;
   padding: clamp(1.25rem, 3vw, 2rem);
   margin-bottom: clamp(3rem, 7vw, 5rem);
@@ -348,6 +339,12 @@ html[data-toad="off"] .knob {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  max-width: 46rem;
+}
+
+.feature-cta {
+  display: flex;
+  justify-content: flex-start;
 }
 
 .display {
@@ -370,13 +367,6 @@ html[data-toad="off"] .knob {
 
 .feature-copy > p:last-of-type {
   margin: 0;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 1.25rem;
 }
 
 .btn {
@@ -402,19 +392,6 @@ html[data-toad="off"] .knob {
   color: var(--ink);
 }
 
-.btn-ghost {
-  background: transparent;
-  color: var(--text);
-  border-color: rgba(94, 239, 212, 0.45);
-}
-
-.btn-ghost:hover {
-  background: rgba(94, 239, 212, 0.1);
-  color: var(--text);
-  border-color: var(--teal);
-}
-
-.stage,
 .shot {
   margin: 0;
   position: relative;
@@ -424,30 +401,10 @@ html[data-toad="off"] .knob {
   background: #0c100e;
 }
 
-.stage {
-  align-self: start;
-}
-
-.stage-swamp,
 .shot img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.stage-toad {
-  position: absolute;
-  width: min(30%, 168px);
-  height: auto;
-  left: 0.7rem;
-  bottom: 0.35rem;
-  image-rendering: pixelated;
-  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.55));
-  pointer-events: none;
-}
-
-.shot {
-  grid-column: 1 / -1;
 }
 
 .shot a {
@@ -564,7 +521,7 @@ html[data-toad="off"] .knob {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -645,17 +602,13 @@ html[data-toad="off"] .knob {
 }
 
 @media (max-width: 860px) {
-  .feature {
-    grid-template-columns: 1fr;
-  }
-
-  .stage-toad {
-    width: min(34%, 150px);
-  }
-
   .collection-grid {
     grid-template-columns: 1fr;
     max-width: 28rem;
+  }
+
+  .art-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero h1,
