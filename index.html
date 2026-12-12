@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
   <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
 
-  <link rel="stylesheet" href="styles.css?v=fix-carousel-bg">
+  <link rel="stylesheet" href="styles.css?v=toad-tab">
   <script>
     (function () {
       try {
@@ -59,13 +59,16 @@
         <a href="#archive">Archive</a>
       </nav>
       <div class="toad-controls">
-        <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
-          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
-          <span class="toad-toggle-text">Toad</span>
-        </button>
-        <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize">
-          Customize
-        </button>
+        <div class="toad-tab" role="group" aria-label="Cursor toad">
+          <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
+            <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+            <span class="toad-toggle-text">Toad</span>
+          </button>
+          <span class="toad-tab-sep" aria-hidden="true"></span>
+          <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize">
+            Customize
+          </button>
+        </div>
       </div>
     </div>
   </header>
