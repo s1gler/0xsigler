@@ -263,15 +263,15 @@ main {
 }
 
 .toad-customize {
-  --nk-bg: #000000;
-  --nk-surface: #101010;
-  --nk-elevated: #1a1a1a;
-  --nk-fg: #f3f3f0;
-  --nk-muted: #8b8e7a;
+  --nk-bg: var(--bg);
+  --nk-surface: var(--card);
+  --nk-elevated: #101614;
+  --nk-fg: var(--text);
+  --nk-muted: var(--muted);
   --nk-subtle: #5c5e4e;
   --nk-primary: #c4da53;
   --nk-primary-fg: #111200;
-  --nk-border: #26281c;
+  --nk-border: var(--line);
   --nk-danger: #e95f2a;
   width: min(calc(100vw - 0.75rem), 28rem);
   max-height: min(96dvh, 52rem);
@@ -281,11 +281,11 @@ main {
   border-radius: 1.1rem;
   background: var(--nk-bg);
   color: var(--nk-fg);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 
 .toad-customize::backdrop {
-  background: color-mix(in srgb, var(--nk-bg, #000) 78%, transparent);
+  background: rgba(7, 9, 8, 0.78);
 }
 
 .toad-picker-shell {
@@ -541,18 +541,18 @@ main {
   border-radius: 1rem;
   background: var(--nk-bg);
   color: var(--nk-fg);
-  --nk-bg: #000000;
-  --nk-surface: #101010;
-  --nk-elevated: #1a1a1a;
-  --nk-fg: #f3f3f0;
-  --nk-muted: #8b8e7a;
+  --nk-bg: var(--bg);
+  --nk-surface: var(--card);
+  --nk-elevated: #101614;
+  --nk-fg: var(--text);
+  --nk-muted: var(--muted);
   --nk-primary: #c4da53;
   --nk-primary-fg: #111200;
-  --nk-border: #26281c;
+  --nk-border: var(--line);
 }
 
 .toad-sheet::backdrop {
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(7, 9, 8, 0.72);
 }
 
 .toad-sheet-card {
