@@ -25,6 +25,47 @@
   var tokenCache = null;
   var panelEl = null;
   var tokenStatusEl = null;
+  var COMPANIONS = CATALOG.companions;
+  var LEN = COMPANIONS.length;
+  var spin = 0;
+  var spinRef = 0;
+  var slotRef = 0;
+  var live = false;
+  var coastRaf = null;
+  var carouselWired = false;
+  var reducedMotion = false;
+  try {
+    reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
+  var drag = {
+    x: 0,
+    lastX: 0,
+    lastT: 0,
+    vx: 0,
+    origin: 0,
+    active: false,
+    locked: false,
+    tile: 64,
+  };
+
+  function wrap(value) {
+    return ((value % LEN) + LEN) % LEN;
+  }
+
+  function shortest(from, to) {
+    var delta = wrap(to) - wrap(from);
+    if (delta > LEN / 2) delta -= LEN;
+    if (delta < -LEN / 2) delta += LEN;
+    return delta;
+  }
+
+  function companionIndex(id) {
+    for (var i = 0; i < LEN; i++) {
+      if (COMPANIONS[i].id === id) return i;
+    }
+    return 0;
+  }
+
 
   function abs(url) {
     if (!url) return "";
@@ -350,7 +391,7 @@
   function setTrait(key, id) {
     storageSet(key, id);
     if (document.getElementById("oneko")) emitLayers();
-    updatePreview();
+    renderCoverflow();
   }
 
   function optionHtml(list, selected, thumbFn) {
@@ -368,6 +409,35 @@
     }).join("");
   }
 
+  function tileLayers(companion) {
+    var mouth = readMouth();
+    var eyes = readEyes();
+    var accI = readAccI();
+    var accII = readAccII();
+    var head = readHead();
+    var clothes = readClothes();
+    var mouthy = boneMouthOn();
+    var hasMouthTrait = mouth.id !== "none";
+    var overlay = eyesSheet(eyes, companion.id, mouthy);
+    var mouthOverlay = mouthSheet(mouth, companion.id);
+    var accIUrl = accessoryISheet(accI, companion.id, mouthy);
+    var accIIUrl = accessoryIISheet(accII, companion.id, hasMouthTrait);
+    var stacked = accI.id === "explorer" ? [accIUrl, accIIUrl] : [accIIUrl, accIUrl];
+    return stacked
+      .concat([
+        overlay,
+        headSheet(head, companion.id, mouthy),
+        clothesSheet(clothes),
+        mouthOverlay,
+        bodySheet(companion, mouthy),
+      ])
+      .filter(Boolean)
+      .map(function (url) {
+        return 'url("' + abs(url) + '")';
+      })
+      .join(", ");
+  }
+
   function buildPanel() {
     if (panelEl) return panelEl;
     var dialog = document.createElement("dialog");
@@ -377,10 +447,15 @@
       '<form method="dialog" class="toad-customize-card">' +
       '<div class="toad-customize-head">' +
       "<div><p class=\"toad-customize-kicker\">Nekoadz</p><h2>Customize</h2>" +
-      "<p class=\"toad-customize-lede\">Body, traits, size, and speed — same stack as nekoadz.vercel.app.</p></div>" +
+      "<p class=\"toad-customize-lede\">Swipe the coverflow to pick a body, then dial in traits — same carousel as nekoadz.vercel.app.</p></div>" +
       '<button type="submit" class="toad-customize-close" value="close" aria-label="Close customize">×</button>' +
       "</div>" +
-      '<div class="toad-customize-preview" id="toad-preview" aria-hidden="true"></div>' +
+      '<div class="toad-coverflow-wrap">' +
+      '<button type="button" class="toad-coverflow-nav toad-coverflow-prev" id="toad-prev" aria-label="Previous companion">‹</button>' +
+      '<div class="coverflow" id="toad-coverflow"></div>' +
+      '<button type="button" class="toad-coverflow-nav toad-coverflow-next" id="toad-next" aria-label="Next companion">›</button>' +
+      "</div>" +
+      '<p class="toad-coverflow-name" id="toad-coverflow-name"></p>' +
       '<div class="toad-customize-rows" id="toad-rows"></div>' +
       '<div class="toad-customize-token">' +
       '<label for="toad-token">Token #</label>' +
@@ -404,6 +479,7 @@
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener("change", onCustomizeChange);
+    wireCarousel(dialog);
 
     dialog.querySelector("#toad-apply-spawn").addEventListener("click", function () {
       document.documentElement.dataset.toad = "on";
@@ -429,6 +505,257 @@
     return dialog;
   }
 
+  function wireCarousel(dialog) {
+    if (carouselWired) return;
+    carouselWired = true;
+    var stage = dialog.querySelector("#toad-coverflow");
+    dialog.querySelector("#toad-prev").addEventListener("click", function () {
+      stepCarousel(-1);
+    });
+    dialog.querySelector("#toad-next").addEventListener("click", function () {
+      stepCarousel(1);
+    });
+    stage.addEventListener("pointerdown", onPointerDown);
+    stage.addEventListener("pointermove", onPointerMove);
+    stage.addEventListener("pointerup", onPointerUp);
+    stage.addEventListener("pointercancel", onPointerUp);
+  }
+
+  function commitBody(id, opts) {
+    opts = opts || {};
+    var nextAcc = accessoryIIForCompanion(readAccII().id, id);
+    storageSet(KEYS.accII, nextAcc);
+    storageSet(KEYS.companion, id);
+    if (document.getElementById("oneko")) emitLayers();
+    if (!opts.skipSync) syncPanel();
+    else renderCoverflow();
+  }
+
+  function applySpin(next, rattling) {
+    spinRef = next;
+    spin = next;
+    var slot = wrap(Math.round(next));
+    slotRef = slot;
+    updateCoverflowTransforms();
+  }
+
+  function stopCoast() {
+    if (coastRaf != null) {
+      cancelAnimationFrame(coastRaf);
+      coastRaf = null;
+    }
+  }
+
+  function snapTo(value) {
+    var index = Math.round(wrap(value)) % LEN;
+    applySpin(index);
+    commitBody(COMPANIONS[index].id, { skipSync: false });
+    requestAnimationFrame(function () {
+      live = false;
+    });
+  }
+
+  function startCoast(velocity) {
+    stopCoast();
+    live = true;
+    var v = velocity;
+    var last = performance.now();
+    function tick(now) {
+      var dt = Math.min(32, now - last);
+      last = now;
+      v *= Math.exp(-0.0062 * dt);
+      var target = Math.round(spinRef);
+      if (Math.abs(v) < 0.005) {
+        var pull = target - spinRef;
+        spinRef += pull * (1 - Math.exp(-0.02 * dt));
+        v *= 0.55;
+      } else {
+        spinRef += v * dt;
+      }
+      applySpin(spinRef, true);
+      var near = Math.abs(spinRef - target) < 0.02;
+      if (Math.abs(v) < 0.0012 && near) {
+        snapTo(spinRef);
+        coastRaf = null;
+        return;
+      }
+      coastRaf = requestAnimationFrame(tick);
+    }
+    coastRaf = requestAnimationFrame(tick);
+  }
+
+  function stepCarousel(delta) {
+    if (!delta) return;
+    stopCoast();
+    var next = wrap(Math.round(spinRef) + delta);
+    applySpin(next, true);
+    live = false;
+    commitBody(COMPANIONS[next].id);
+  }
+
+  function pickCompanion(id) {
+    var index = companionIndex(id);
+    stopCoast();
+    var next = wrap(Math.round(spinRef) + shortest(spinRef, index));
+    spinRef = next;
+    spin = next;
+    live = false;
+    commitBody(id);
+  }
+
+  function onPointerDown(event) {
+    stopCoast();
+    var now = event.timeStamp;
+    var tile = Math.max(56, event.currentTarget.clientWidth * 0.2);
+    drag = {
+      x: event.clientX,
+      lastX: event.clientX,
+      lastT: now,
+      vx: 0,
+      origin: spinRef,
+      active: true,
+      locked: false,
+      tile: tile,
+    };
+    live = true;
+  }
+
+  function onPointerMove(event) {
+    if (!drag.active) return;
+    var now = event.timeStamp;
+    var dt = now - drag.lastT;
+    if (dt > 0) drag.vx = (event.clientX - drag.lastX) / dt;
+    drag.lastX = event.clientX;
+    drag.lastT = now;
+    var delta = event.clientX - drag.x;
+    if (!drag.locked && Math.abs(delta) > 8) {
+      drag.locked = true;
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch (e) {}
+    }
+    if (!drag.locked) return;
+    applySpin(drag.origin - delta / drag.tile, true);
+  }
+
+  function onPointerUp() {
+    if (!drag.active) return;
+    var now = performance.now();
+    var stale = now - drag.lastT > 80;
+    var vx = stale ? 0 : drag.vx;
+    var wasLocked = drag.locked;
+    drag.active = false;
+    if (!wasLocked) {
+      live = false;
+      return;
+    }
+    var velocity = -vx / drag.tile;
+    if (Math.abs(velocity) < 0.0015) snapTo(spinRef);
+    else startCoast(velocity);
+    window.setTimeout(function () {
+      drag.locked = false;
+    }, 0);
+  }
+
+  function onTileClick(id, index) {
+    if (drag.locked) return;
+    var next = wrap(Math.round(spinRef) + shortest(spinRef, index));
+    spinRef = next;
+    spin = next;
+    commitBody(id);
+  }
+
+  function ensureCoverflowItems() {
+    if (!panelEl) return null;
+    var stage = panelEl.querySelector("#toad-coverflow");
+    if (!stage) return null;
+    if (stage.dataset.ready === "1" && stage.children.length === LEN) return stage;
+    var html = "";
+    for (var index = 0; index < LEN; index++) {
+      var companion = COMPANIONS[index];
+      html +=
+        '<button type="button" class="coverflow-item" data-id="' +
+        companion.id +
+        '" data-index="' +
+        index +
+        '" tabindex="-1" aria-label="Select ' +
+        companion.name +
+        '">' +
+        '<div class="companion-idle"></div>' +
+        "</button>";
+    }
+    stage.innerHTML = html;
+    stage.dataset.ready = "1";
+    Array.prototype.forEach.call(stage.querySelectorAll(".coverflow-item"), function (btn) {
+      btn.addEventListener("click", function () {
+        onTileClick(btn.getAttribute("data-id"), Number(btn.getAttribute("data-index")));
+      });
+    });
+    return stage;
+  }
+
+  function updateCoverflowTransforms() {
+    if (!panelEl) return;
+    var stage = ensureCoverflowItems();
+    var nameEl = panelEl.querySelector("#toad-coverflow-name");
+    if (!stage) return;
+    var activeIndex = wrap(spin);
+    var selectedId = COMPANIONS[Math.round(wrap(spinRef)) % LEN].id;
+    var spawned = Boolean(document.getElementById("oneko"));
+    var buttons = stage.querySelectorAll(".coverflow-item");
+    for (var index = 0; index < buttons.length; index++) {
+      var btn = buttons[index];
+      var companion = COMPANIONS[index];
+      var offset = index - activeIndex;
+      if (offset > LEN / 2) offset -= LEN;
+      if (offset < -LEN / 2) offset += LEN;
+      var absOff = Math.abs(offset);
+      var dir = Math.sign(offset) || 0;
+      var x = offset * (reducedMotion ? 70 : 54);
+      var z = absOff < 0.08 ? 48 : -absOff * 70;
+      var rot = reducedMotion ? 0 : dir * -34 * Math.min(1, absOff);
+      var scale = Math.max(0.64, 1.08 - absOff * 0.18);
+      var opacity = absOff > 2.2 ? 0 : absOff < 0.12 ? 1 : 0.78;
+      var active = absOff < 0.45;
+      btn.classList.toggle("is-active", Boolean(active && !(spawned && companion.id === selectedId)));
+      btn.classList.toggle("is-spawned", Boolean(spawned && companion.id === selectedId));
+      btn.tabIndex = active ? 0 : -1;
+      btn.disabled = absOff > 2.2;
+      btn.style.transform =
+        "translate(-50%, -50%) translateX(" +
+        x +
+        "%) translateZ(" +
+        z +
+        "px) rotateY(" +
+        rot +
+        "deg) scale(" +
+        scale +
+        ")";
+      btn.style.zIndex = String(20 - Math.round(absOff));
+      btn.style.opacity = String(opacity);
+      btn.style.transition = live || absOff > 2.2 ? "none" : "";
+      var sprite = btn.querySelector(".companion-idle");
+      if (sprite) sprite.classList.toggle("is-playing", active);
+    }
+    if (nameEl) nameEl.textContent = COMPANIONS[Math.round(wrap(spinRef)) % LEN].name;
+  }
+
+  function refreshCoverflowLayers() {
+    if (!panelEl) return;
+    var stage = ensureCoverflowItems();
+    if (!stage) return;
+    var buttons = stage.querySelectorAll(".coverflow-item");
+    for (var index = 0; index < buttons.length; index++) {
+      var sprite = buttons[index].querySelector(".companion-idle");
+      if (sprite) sprite.style.backgroundImage = tileLayers(COMPANIONS[index]);
+    }
+  }
+
+  function renderCoverflow() {
+    updateCoverflowTransforms();
+    refreshCoverflowLayers();
+  }
+
   function row(label, controlHtml) {
     return '<div class="toad-row"><span>' + label + "</span>" + controlHtml + "</div>";
   }
@@ -443,11 +770,12 @@
     var companion = readCompanion();
     var mouthy = boneMouthOn();
     var mouthTrait = readMouth().id !== "none";
+    var index = companionIndex(companion.id);
+    spinRef = index;
+    spin = index;
+    slotRef = index;
 
     rows.innerHTML =
-      row("Body", selectControl("toad-body", optionHtml(CATALOG.companions, companion.id, function (item) {
-        return item.thumb;
-      }))) +
       row("Eyes", selectControl("toad-eyes", optionHtml(CATALOG.eyes, readEyes().id, function (item, cid) {
         return eyesThumb(item, cid, mouthy);
       }))) +
@@ -473,14 +801,13 @@
         return '<option value="' + item.delay + '"' + (item.delay === readSpeed() ? " selected" : "") + ">" + item.label + "</option>";
       }).join("")));
 
-    updatePreview();
+    renderCoverflow();
   }
 
   function onCustomizeChange(event) {
     var el = event.target;
     if (!el || !el.id) return;
     var map = {
-      "toad-body": KEYS.companion,
       "toad-eyes": KEYS.eyes,
       "toad-mouth": KEYS.mouth,
       "toad-acci": KEYS.accI,
@@ -493,14 +820,6 @@
     var key = map[el.id];
     if (!key) return;
     var value = el.value;
-    if (key === KEYS.companion) {
-      var nextAcc = accessoryIIForCompanion(readAccII().id, value);
-      storageSet(KEYS.accII, nextAcc);
-      storageSet(key, value);
-      if (document.getElementById("oneko")) emitLayers();
-      syncPanel();
-      return;
-    }
     if (key === KEYS.mouth || key === KEYS.accII) {
       storageSet(key, value);
       if (document.getElementById("oneko")) emitLayers();
@@ -513,30 +832,10 @@
         if (key === KEYS.size) window.dispatchEvent(new CustomEvent("nekoadz:size", { detail: Number(value) }));
         else window.dispatchEvent(new CustomEvent("nekoadz:speed", { detail: Number(value) }));
       }
-      updatePreview();
       return;
     }
     setTrait(key, value);
-  }
-
-  function updatePreview() {
-    if (!panelEl) return;
-    var box = panelEl.querySelector("#toad-preview");
-    var companion = readCompanion();
-    var mouthy = boneMouthOn();
-    var mouthTrait = readMouth().id !== "none";
-    var layers = [];
-    var body = companion.thumb;
-    var mouth = mouthThumb(readMouth(), companion.id);
-    var eyes = eyesThumb(readEyes(), companion.id, mouthy);
-    var a1 = accessoryIThumb(readAccI(), companion.id, mouthy);
-    var a2 = accessoryIIThumb(readAccII(), companion.id, mouthTrait);
-    var head = headThumb(readHead(), companion.id, mouthy);
-    var clothes = clothesThumb(readClothes());
-    [body, clothes, head, mouth, eyes, a1, a2].forEach(function (url) {
-      if (url) layers.push('<img src="' + abs(url) + '" alt="" width="96" height="96">');
-    });
-    box.innerHTML = layers.join("") || "";
+    renderCoverflow();
   }
 
   function byName(list, name, fallback) {
