@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
   <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
 
-  <link rel="stylesheet" href="styles.css?v=swap-tile-images">
+  <link rel="stylesheet" href="styles.css?v=nekoadz-companion">
   <script>
     (function () {
       try {
@@ -58,10 +58,15 @@
         <a href="#about">About</a>
         <a href="#archive">Archive</a>
       </nav>
-      <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
-        <span class="switch" aria-hidden="true"><span class="knob"></span></span>
-        <span class="toad-toggle-text">Toad</span>
-      </button>
+      <div class="toad-controls">
+        <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
+          <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+          <span class="toad-toggle-text">Toad</span>
+        </button>
+        <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize">
+          Customize
+        </button>
+      </div>
     </div>
   </header>
 
@@ -255,7 +260,7 @@
     </div>
   </footer>
 
-  <script src="oneko.js?v=swap-tile-images" defer></script>
-  <script src="site.js?v=swap-tile-images" defer></script>
+  <script src="nekoadz/companion.js?v=nekoadz-companion" defer></script>
+  <script src="site.js?v=nekoadz-companion" defer></script>
 </body>
 </html>
