@@ -1,6 +1,7 @@
 (function () {
   var root = document.documentElement;
   var toggle = document.getElementById("toad-toggle");
+  var customizeBtn = document.getElementById("toad-customize-btn");
   var nav = document.getElementById("site-nav");
   var menu = document.getElementById("menu-toggle");
   var KEY = "toad-companion";
@@ -35,6 +36,14 @@
   if (toggle) {
     toggle.addEventListener("click", function () {
       setToad(toggle.getAttribute("aria-pressed") !== "true", true);
+    });
+  }
+
+  if (customizeBtn) {
+    customizeBtn.addEventListener("click", function () {
+      if (window.onekoCompanion && typeof window.onekoCompanion.openCustomize === "function") {
+        window.onekoCompanion.openCustomize();
+      }
     });
   }
 

@@ -1,0 +1,626 @@
+(function () {
+  var CATALOG = {"cdn":"https://nekoadz.vercel.app","companions":[{"id":"normal","name":"Normal","sheet":"/companions/normal.png","thumb":"/companions/thumbs/normal.png"},{"id":"albino","name":"Albino","sheet":"/companions/albino.png","thumb":"/companions/thumbs/albino.png"},{"id":"angry","name":"Angry","sheet":"/companions/angry.png","thumb":"/companions/thumbs/angry.png"},{"id":"ape","name":"Ape","sheet":"/companions/ape.png","thumb":"/companions/thumbs/ape.png"},{"id":"berry","name":"Berry","sheet":"/companions/berry.png","thumb":"/companions/thumbs/berry.png"},{"id":"booger","name":"Booger","sheet":"/companions/booger.png","thumb":"/companions/thumbs/booger.png"},{"id":"gremplin-a","name":"Gremplin Blue","sheet":"/companions/gremplin-a.png","thumb":"/companions/thumbs/gremplin-a.png"},{"id":"gremplin-b","name":"Gremplin Green","sheet":"/companions/gremplin-b.png","thumb":"/companions/thumbs/gremplin-b.png"},{"id":"undead","name":"Undead","sheet":"/companions/undead.png","thumb":"/companions/thumbs/undead.png"},{"id":"only-socks","name":"Only Socks","sheet":"/companions/only-socks.png","thumb":"/companions/thumbs/only-socks.png"},{"id":"cat-blue","name":"Cat Blue","sheet":"/companions/cat-blue.png","thumb":"/companions/thumbs/cat-blue.png"},{"id":"alien","name":"Alien","sheet":"/companions/alien.png","thumb":"/companions/thumbs/alien.png"},{"id":"bone","name":"Bone","sheet":"/companions/bone.png","thumb":"/companions/thumbs/bone.png"},{"id":"blood-bone","name":"Blood Bone","sheet":"/companions/blood-bone.png","thumb":"/companions/thumbs/blood-bone.png"},{"id":"ghost-bone","name":"Ghost Bone","sheet":"/companions/ghost-bone.png","thumb":"/companions/thumbs/ghost-bone.png"},{"id":"ghost","name":"Ghost","sheet":"/companions/ghost.png","thumb":"/companions/thumbs/ghost.png"},{"id":"gargoyle","name":"Gargoyle","sheet":"/companions/gargoyle.png","thumb":"/companions/thumbs/gargoyle.png"},{"id":"chimp","name":"Chimp","sheet":"/companions/chimp.png","thumb":"/companions/thumbs/chimp.png"},{"id":"gorilla","name":"Gorilla","sheet":"/companions/gorilla.png","thumb":"/companions/thumbs/gorilla.png"},{"id":"dog","name":"Dog","sheet":"/companions/dog.png","thumb":"/companions/thumbs/dog.png"},{"id":"gummy-blue","name":"Gummy Blue","sheet":"/companions/gummy-blue.png","thumb":"/companions/thumbs/gummy-blue.png"},{"id":"gummy-peach","name":"Gummy Peach","sheet":"/companions/gummy-peach.png","thumb":"/companions/thumbs/gummy-peach.png"},{"id":"gummy-raspberry","name":"Gummy Raspberry","sheet":"/companions/gummy-raspberry.png","thumb":"/companions/thumbs/gummy-raspberry.png"},{"id":"gummy-slime","name":"Gummy Slime","sheet":"/companions/gummy-slime.png","thumb":"/companions/thumbs/gummy-slime.png"},{"id":"gummy-tropical","name":"Gummy Tropical","sheet":"/companions/gummy-tropical.png","thumb":"/companions/thumbs/gummy-tropical.png"},{"id":"creep","name":"Creep","sheet":"/companions/creep.png","thumb":"/companions/thumbs/creep.png"},{"id":"toadbot","name":"Toadbot","sheet":"/companions/toadbot.png","thumb":"/companions/thumbs/toadbot.png"},{"id":"toadenza","name":"Toadenza","sheet":"/companions/toadenza.png","thumb":"/companions/thumbs/toadenza.png"},{"id":"pasty","name":"Pasty","sheet":"/companions/pasty.png","thumb":"/companions/thumbs/pasty.png"},{"id":"pox","name":"Pox","sheet":"/companions/pox.png","thumb":"/companions/thumbs/pox.png"},{"id":"lasagna","name":"Lasagna","sheet":"/companions/lasagna.png","thumb":"/companions/thumbs/lasagna.png"},{"id":"sleepy","name":"Sleepy","sheet":"/companions/sleepy.png","thumb":"/companions/thumbs/sleepy.png"},{"id":"hypnotic","name":"Hypnotic","sheet":"/companions/hypnotic.png","thumb":"/companions/thumbs/hypnotic.png"},{"id":"big-ghost","name":"Big Ghost","sheet":"/companions/big-ghost.png","thumb":"/companions/thumbs/big-ghost.png"}],"eyes":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"3d","name":"3D","sheet":"/companions/eyes/3d.png","thumb":"/companions/eyes/thumbs/3d.png"},{"id":"anime","name":"Anime","sheet":"/companions/eyes/anime.png","thumb":"/companions/eyes/thumbs/anime.png"},{"id":"awake","name":"Awake","sheet":"/companions/eyes/awake.png","thumb":"/companions/eyes/thumbs/awake.png"},{"id":"bandit","name":"Bandit","sheet":"/companions/eyes/bandit.png","thumb":"/companions/eyes/thumbs/bandit.png"},{"id":"big-crazy-orange","name":"Big Crazy Orange","sheet":"/companions/eyes/big-crazy-orange.png","thumb":"/companions/eyes/thumbs/big-crazy-orange.png"},{"id":"big-crazy-red","name":"Big Crazy Red","sheet":"/companions/eyes/big-crazy-red.png","thumb":"/companions/eyes/thumbs/big-crazy-red.png"},{"id":"big-yellow-side-eye","name":"Big Yellow Side-eye","sheet":"/companions/eyes/big-yellow-side-eye.png","thumb":"/companions/eyes/thumbs/big-yellow-side-eye.png"},{"id":"black-and-blue-goggles","name":"Black & Blue Goggles","sheet":"/companions/eyes/black-and-blue-goggles.png","thumb":"/companions/eyes/thumbs/black-and-blue-goggles.png"},{"id":"blue-eyeshadow","name":"Blue Eyeshadow","sheet":"/companions/eyes/blue-eyeshadow.png","thumb":"/companions/eyes/thumbs/blue-eyeshadow.png"},{"id":"butthole","name":"Butthole","sheet":"/companions/eyes/butthole.png","thumb":"/companions/eyes/thumbs/butthole.png"},{"id":"cool-shades","name":"Cool Shades","sheet":"/companions/eyes/cool-shades.png","thumb":"/companions/eyes/thumbs/cool-shades.png"},{"id":"creep","name":"Creep","sheet":"/companions/eyes/creep.png","thumb":"/companions/eyes/thumbs/creep.png"},{"id":"croaked","name":"Croaked","sheet":"/companions/eyes/croaked.png","thumb":"/companions/eyes/thumbs/croaked.png"},{"id":"dilated","name":"Dilated","sheet":"/companions/eyes/dilated.png","thumb":"/companions/eyes/thumbs/dilated.png"},{"id":"glowing-blue","name":"Glowing Blue","sheet":"/companions/eyes/glowing-blue.png","thumb":"/companions/eyes/thumbs/glowing-blue.png"},{"id":"glowing-red","name":"Glowing Red","sheet":"/companions/eyes/glowing-red.png","thumb":"/companions/eyes/thumbs/glowing-red.png"},{"id":"gold-specs","name":"Gold Specs","sheet":"/companions/eyes/gold-specs.png","thumb":"/companions/eyes/thumbs/gold-specs.png"},{"id":"green-eyeshadow","name":"Green Eyeshadow","sheet":"/companions/eyes/green-eyeshadow.png","thumb":"/companions/eyes/thumbs/green-eyeshadow.png"},{"id":"gremplin","name":"Gremplin","sheet":"/companions/eyes/gremplin.png","thumb":"/companions/eyes/thumbs/gremplin.png"},{"id":"judgment","name":"Judgment","sheet":"/companions/eyes/judgment.png","thumb":"/companions/eyes/thumbs/judgment.png"},{"id":"nerd","name":"Nerd","sheet":"/companions/eyes/nerd.png","thumb":"/companions/eyes/thumbs/nerd.png"},{"id":"nice-shades","name":"Nice Shades","sheet":"/companions/eyes/nice-shades.png","thumb":"/companions/eyes/thumbs/nice-shades.png"},{"id":"nounish-blue","name":"Nounish Blue","sheet":"/companions/eyes/nounish-blue.png","thumb":"/companions/eyes/thumbs/nounish-blue.png"},{"id":"nounish-red","name":"Nounish Red","sheet":"/companions/eyes/nounish-red.png","thumb":"/companions/eyes/thumbs/nounish-red.png"},{"id":"patch","name":"Patch","sheet":"/companions/eyes/patch.png","thumb":"/companions/eyes/thumbs/patch.png"},{"id":"red-and-black-goggles","name":"Red & Black Goggles","sheet":"/companions/eyes/red-and-black-goggles.png","thumb":"/companions/eyes/thumbs/red-and-black-goggles.png"},{"id":"round-shades","name":"Round Shades","sheet":"/companions/eyes/round-shades.png","thumb":"/companions/eyes/thumbs/round-shades.png"},{"id":"space","name":"Space","sheet":"/companions/eyes/space.png","thumb":"/companions/eyes/thumbs/space.png"},{"id":"thick-round","name":"Thick Round","sheet":"/companions/eyes/thick-round.png","thumb":"/companions/eyes/thumbs/thick-round.png"},{"id":"thick-square","name":"Thick Square","sheet":"/companions/eyes/thick-square.png","thumb":"/companions/eyes/thumbs/thick-square.png"},{"id":"undead","name":"Undead","sheet":"/companions/eyes/undead.png","thumb":"/companions/eyes/thumbs/undead.png"},{"id":"vampire","name":"Vampire","sheet":"/companions/eyes/vampire.png","thumb":"/companions/eyes/thumbs/vampire.png"},{"id":"violet-goggles","name":"Violet Goggles","sheet":"/companions/eyes/violet-goggles.png","thumb":"/companions/eyes/thumbs/violet-goggles.png"},{"id":"vr","name":"VR","sheet":"/companions/eyes/vr.png","thumb":"/companions/eyes/thumbs/vr.png"},{"id":"white-and-red-goggles","name":"White & Red Goggles","sheet":"/companions/eyes/white-and-red-goggles.png","thumb":"/companions/eyes/thumbs/white-and-red-goggles.png"}],"mouths":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"bandit-smile","name":"Bandit Smile","sheet":"/companions/mouths/bandit-smile.png","thumb":"/companions/mouths/thumbs/bandit-smile.png"},{"id":"bandit-wide","name":"Bandit Wide","sheet":"/companions/mouths/bandit-wide.png","thumb":"/companions/mouths/thumbs/bandit-wide.png"},{"id":"beard","name":"Beard","sheet":"/companions/mouths/beard.png","thumb":"/companions/mouths/thumbs/beard.png"},{"id":"blue-smile","name":"Blue Smile","sheet":"/companions/mouths/blue-smile.png","thumb":"/companions/mouths/thumbs/blue-smile.png"},{"id":"croak","name":"Croak","sheet":"/companions/mouths/croak.png","thumb":"/companions/mouths/thumbs/croak.png"},{"id":"green-bucktooth","name":"Green Bucktooth","sheet":"/companions/mouths/green-bucktooth.png","thumb":"/companions/mouths/thumbs/green-bucktooth.png"},{"id":"lincoln","name":"Lincoln","sheet":"/companions/mouths/lincoln.png","thumb":"/companions/mouths/thumbs/lincoln.png"},{"id":"peach-smile","name":"Peach Smile","sheet":"/companions/mouths/peach-smile.png","thumb":"/companions/mouths/thumbs/peach-smile.png"},{"id":"pink-bucktooth","name":"Pink Bucktooth","sheet":"/companions/mouths/pink-bucktooth.png","thumb":"/companions/mouths/thumbs/pink-bucktooth.png"},{"id":"purple-wide","name":"Purple Wide","sheet":"/companions/mouths/purple-wide.png","thumb":"/companions/mouths/thumbs/purple-wide.png"},{"id":"ribbit-blue","name":"Ribbit Blue","sheet":"/companions/mouths/ribbit-blue.png","thumb":"/companions/mouths/thumbs/ribbit-blue.png"},{"id":"sad","name":"Sad","sheet":"/companions/mouths/sad.png","thumb":"/companions/mouths/thumbs/sad.png"},{"id":"shifty","name":"Shifty","sheet":"/companions/mouths/shifty.png","thumb":"/companions/mouths/thumbs/shifty.png"},{"id":"slimy","name":"Slimy","sheet":"/companions/mouths/slimy.png","thumb":"/companions/mouths/thumbs/slimy.png"},{"id":"teal-smile","name":"Teal Smile","sheet":"/companions/mouths/teal-smile.png","thumb":"/companions/mouths/thumbs/teal-smile.png"},{"id":"teal-wide","name":"Teal Wide","sheet":"/companions/mouths/teal-wide.png","thumb":"/companions/mouths/thumbs/teal-wide.png"},{"id":"vampire","name":"Vampire","sheet":"/companions/mouths/vampire.png","thumb":"/companions/mouths/thumbs/vampire.png"},{"id":"well-actually","name":"Well Actually","sheet":"/companions/mouths/well-actually.png","thumb":"/companions/mouths/thumbs/well-actually.png"}],"accessoryI":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"one-fly","name":"One Fly","sheet":"/companions/accessories-i/one-fly.png","thumb":"/companions/accessories-i/thumbs/one-fly.png"},{"id":"mysterious-hoodie","name":"Mysterious Hoodie","sheet":"/companions/accessories-i/mysterious-hoodie.png","thumb":"/companions/accessories-i/thumbs/mysterious-hoodie.png"},{"id":"two-flies","name":"Two Flies","sheet":"/companions/accessories-i/two-flies.png","thumb":"/companions/accessories-i/thumbs/two-flies.png"},{"id":"three-flies","name":"Three Flies","sheet":"/companions/accessories-i/three-flies.png","thumb":"/companions/accessories-i/thumbs/three-flies.png"},{"id":"four-flies","name":"Four Flies","sheet":"/companions/accessories-i/four-flies.png","thumb":"/companions/accessories-i/thumbs/four-flies.png"},{"id":"toxic-lumps","name":"Toxic Lumps","sheet":"/companions/accessories-i/toxic-lumps.png","thumb":"/companions/accessories-i/thumbs/toxic-lumps.png"},{"id":"fly-lick","name":"Fly Lick","sheet":"/companions/accessories-i/fly-lick.png","thumb":"/companions/accessories-i/thumbs/fly-lick.png"},{"id":"explorer","name":"Explorer","sheet":"/companions/accessories-i/explorer.png","thumb":"/companions/accessories-i/thumbs/explorer.png"},{"id":"drive-thru","name":"Drive-thru","sheet":"/companions/accessories-i/drive-thru.png","thumb":"/companions/accessories-i/thumbs/drive-thru.png"}],"accessoryII":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"short-cigarette","name":"Short Cigarette","sheet":"/companions/accessories-ii/short-cigarette.png","thumb":"/companions/accessories-ii/thumbs/short-cigarette.png"},{"id":"long-cigarette","name":"Long Cigarette","sheet":"/companions/accessories-ii/long-cigarette.png","thumb":"/companions/accessories-ii/thumbs/long-cigarette.png"},{"id":"watch","name":"Watch","sheet":"/companions/accessories-ii/watch.png","thumb":"/companions/accessories-ii/thumbs/watch.png"},{"id":"earring","name":"Earring","sheet":"/companions/accessories-ii/earring.png","thumb":"/companions/accessories-ii/thumbs/earring.png"},{"id":"shackles","name":"Shackles","sheet":"/companions/accessories-ii/shackles.png","thumb":"/companions/accessories-ii/thumbs/shackles.png"},{"id":"blush","name":"Blush","sheet":"/companions/accessories-ii/blush.png","thumb":"/companions/accessories-ii/thumbs/blush.png"},{"id":"just-for-the-looks","name":"Just for the Looks","sheet":"/companions/accessories-ii/just-for-the-looks.png","thumb":"/companions/accessories-ii/thumbs/just-for-the-looks.png"},{"id":"chocolate","name":"Chocolate","sheet":"/companions/accessories-ii/chocolate.png","thumb":"/companions/accessories-ii/thumbs/chocolate.png"}],"heads":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"aqua-mohawk","name":"Aqua Mohawk","sheet":"/companions/heads/aqua-mohawk.png","thumb":"/companions/heads/thumbs/aqua-mohawk.png"},{"id":"aqua-puff","name":"Aqua Puff","sheet":"/companions/heads/aqua-puff.png","thumb":"/companions/heads/thumbs/aqua-puff.png"},{"id":"aqua-shave","name":"Aqua Shave","sheet":"/companions/heads/aqua-shave.png","thumb":"/companions/heads/thumbs/aqua-shave.png"},{"id":"aqua-sidepart","name":"Aqua Sidepart","sheet":"/companions/heads/aqua-sidepart.png","thumb":"/companions/heads/thumbs/aqua-sidepart.png"},{"id":"backward-cap","name":"Backward Cap","sheet":"/companions/heads/backward-cap.png","thumb":"/companions/heads/thumbs/backward-cap.png"},{"id":"black-sidepart","name":"Black Sidepart","sheet":"/companions/heads/black-sidepart.png","thumb":"/companions/heads/thumbs/black-sidepart.png"},{"id":"blonde-pigtails","name":"Blonde Pigtails","sheet":"/companions/heads/blonde-pigtails.png","thumb":"/companions/heads/thumbs/blonde-pigtails.png"},{"id":"blue-pigtails","name":"Blue Pigtails","sheet":"/companions/heads/blue-pigtails.png","thumb":"/companions/heads/thumbs/blue-pigtails.png"},{"id":"blue-shave","name":"Blue Shave","sheet":"/companions/heads/blue-shave.png","thumb":"/companions/heads/thumbs/blue-shave.png"},{"id":"bowlcut","name":"Bowlcut","sheet":"/companions/heads/bowlcut.png","thumb":"/companions/heads/thumbs/bowlcut.png"},{"id":"brain","name":"Brain","sheet":"/companions/heads/brain.png","thumb":"/companions/heads/thumbs/brain.png"},{"id":"crazy-blonde","name":"Crazy Blonde","sheet":"/companions/heads/crazy-blonde.png","thumb":"/companions/heads/thumbs/crazy-blonde.png"},{"id":"dark-pigtails","name":"Dark Pigtails","sheet":"/companions/heads/dark-pigtails.png","thumb":"/companions/heads/thumbs/dark-pigtails.png"},{"id":"dark-single-bun","name":"Dark Single Bun","sheet":"/companions/heads/dark-single-bun.png","thumb":"/companions/heads/thumbs/dark-single-bun.png"},{"id":"dark-tall-hat","name":"Dark Tall Hat","sheet":"/companions/heads/dark-tall-hat.png","thumb":"/companions/heads/thumbs/dark-tall-hat.png"},{"id":"fast-food","name":"Fast Food","sheet":"/companions/heads/fast-food.png","thumb":"/companions/heads/thumbs/fast-food.png"},{"id":"fez","name":"Fez","sheet":"/companions/heads/fez.png","thumb":"/companions/heads/thumbs/fez.png"},{"id":"floppy-hat","name":"Floppy Hat","sheet":"/companions/heads/floppy-hat.png","thumb":"/companions/heads/thumbs/floppy-hat.png"},{"id":"fun-cap","name":"Fun Cap","sheet":"/companions/heads/fun-cap.png","thumb":"/companions/heads/thumbs/fun-cap.png"},{"id":"grey-knit-hat","name":"Grey Knit Hat","sheet":"/companions/heads/grey-knit-hat.png","thumb":"/companions/heads/thumbs/grey-knit-hat.png"},{"id":"orange-bumps","name":"Orange Bumps","sheet":"/companions/heads/orange-bumps.png","thumb":"/companions/heads/thumbs/orange-bumps.png"},{"id":"orange-double-buns","name":"Orange Double Buns","sheet":"/companions/heads/orange-double-buns.png","thumb":"/companions/heads/thumbs/orange-double-buns.png"},{"id":"orange-knit-hat","name":"Orange Knit Hat","sheet":"/companions/heads/orange-knit-hat.png","thumb":"/companions/heads/thumbs/orange-knit-hat.png"},{"id":"orange-shave","name":"Orange Shave","sheet":"/companions/heads/orange-shave.png","thumb":"/companions/heads/thumbs/orange-shave.png"},{"id":"orange-tall-hat","name":"Orange Tall Hat","sheet":"/companions/heads/orange-tall-hat.png","thumb":"/companions/heads/thumbs/orange-tall-hat.png"},{"id":"periwinkle-cap","name":"Periwinkle Cap","sheet":"/companions/heads/periwinkle-cap.png","thumb":"/companions/heads/thumbs/periwinkle-cap.png"},{"id":"pink-puff","name":"Pink Puff","sheet":"/companions/heads/pink-puff.png","thumb":"/companions/heads/thumbs/pink-puff.png"},{"id":"plaid-cap","name":"Plaid Cap","sheet":"/companions/heads/plaid-cap.png","thumb":"/companions/heads/thumbs/plaid-cap.png"},{"id":"rainbow-mohawk","name":"Rainbow Mohawk","sheet":"/companions/heads/rainbow-mohawk.png","thumb":"/companions/heads/thumbs/rainbow-mohawk.png"},{"id":"red-gnome","name":"Red Gnome","sheet":"/companions/heads/red-gnome.png","thumb":"/companions/heads/thumbs/red-gnome.png"},{"id":"rusty-cap","name":"Rusty Cap","sheet":"/companions/heads/rusty-cap.png","thumb":"/companions/heads/thumbs/rusty-cap.png"},{"id":"short-feathered-hat","name":"Short Feathered Hat","sheet":"/companions/heads/short-feathered-hat.png","thumb":"/companions/heads/thumbs/short-feathered-hat.png"},{"id":"stringy","name":"Stringy","sheet":"/companions/heads/stringy.png","thumb":"/companions/heads/thumbs/stringy.png"},{"id":"super-stringy","name":"Super Stringy","sheet":"/companions/heads/super-stringy.png","thumb":"/companions/heads/thumbs/super-stringy.png"},{"id":"swept-orange","name":"Swept Orange","sheet":"/companions/heads/swept-orange.png","thumb":"/companions/heads/thumbs/swept-orange.png"},{"id":"swept-purple","name":"Swept Purple","sheet":"/companions/heads/swept-purple.png","thumb":"/companions/heads/thumbs/swept-purple.png"},{"id":"swept-teal","name":"Swept Teal","sheet":"/companions/heads/swept-teal.png","thumb":"/companions/heads/thumbs/swept-teal.png"},{"id":"swampy-bumps","name":"Swampy Bumps","sheet":"/companions/heads/swampy-bumps.png","thumb":"/companions/heads/thumbs/swampy-bumps.png"},{"id":"swampy-crazy","name":"Swampy Crazy","sheet":"/companions/heads/swampy-crazy.png","thumb":"/companions/heads/thumbs/swampy-crazy.png"},{"id":"swampy-double-bun","name":"Swampy Double Bun","sheet":"/companions/heads/swampy-double-bun.png","thumb":"/companions/heads/thumbs/swampy-double-bun.png"},{"id":"swampy-flattop","name":"Swampy Flattop","sheet":"/companions/heads/swampy-flattop.png","thumb":"/companions/heads/thumbs/swampy-flattop.png"},{"id":"swampy-sidepart","name":"Swampy Sidepart","sheet":"/companions/heads/swampy-sidepart.png","thumb":"/companions/heads/thumbs/swampy-sidepart.png"},{"id":"swampy-single-bun","name":"Swampy Single Bun","sheet":"/companions/heads/swampy-single-bun.png","thumb":"/companions/heads/thumbs/swampy-single-bun.png"},{"id":"teal-gnome","name":"Teal Gnome","sheet":"/companions/heads/teal-gnome.png","thumb":"/companions/heads/thumbs/teal-gnome.png"},{"id":"teal-knit-hat","name":"Teal Knit Hat","sheet":"/companions/heads/teal-knit-hat.png","thumb":"/companions/heads/thumbs/teal-knit-hat.png"},{"id":"toadstool","name":"Toadstool","sheet":"/companions/heads/toadstool.png","thumb":"/companions/heads/thumbs/toadstool.png"},{"id":"tophat","name":"Tophat","sheet":"/companions/heads/tophat.png","thumb":"/companions/heads/thumbs/tophat.png"},{"id":"truffle","name":"Truffle","sheet":"/companions/heads/truffle.png","thumb":"/companions/heads/thumbs/truffle.png"},{"id":"vampire-head","name":"Vampire","sheet":"/companions/heads/vampire-head.png","thumb":"/companions/heads/thumbs/vampire-head.png"},{"id":"wild-black","name":"Wild Black","sheet":"/companions/heads/wild-black.png","thumb":"/companions/heads/thumbs/wild-black.png"},{"id":"wild-orange","name":"Wild Orange","sheet":"/companions/heads/wild-orange.png","thumb":"/companions/heads/thumbs/wild-orange.png"},{"id":"wild-white","name":"Wild White","sheet":"/companions/heads/wild-white.png","thumb":"/companions/heads/thumbs/wild-white.png"},{"id":"wizard","name":"Wizard","sheet":"/companions/heads/wizard.png","thumb":"/companions/heads/thumbs/wizard.png"},{"id":"yellow-flattop","name":"Yellow Flattop","sheet":"/companions/heads/yellow-flattop.png","thumb":"/companions/heads/thumbs/yellow-flattop.png"}],"clothes":[{"id":"none","name":"None","sheet":"","thumb":""},{"id":"force-hoodie","name":"Force Hoodie","sheet":"/companions/clothes/force-hoodie.png","thumb":"/companions/clothes/thumbs/force-hoodie.png"},{"id":"grey-hoodie","name":"Grey Hoodie","sheet":"/companions/clothes/grey-hoodie.png","thumb":"/companions/clothes/thumbs/grey-hoodie.png"},{"id":"slime-hoodie","name":"Slime Hoodie","sheet":"/companions/clothes/slime-hoodie.png","thumb":"/companions/clothes/thumbs/slime-hoodie.png"}],"alienHeadIds":["aqua-mohawk","aqua-puff","aqua-shave","aqua-sidepart","backward-cap","black-sidepart","blonde-pigtails","blue-pigtails","blue-shave","bowlcut","brain","crazy-blonde","dark-pigtails","dark-single-bun","dark-tall-hat","fast-food","fez","floppy-hat","fun-cap","grey-knit-hat","orange-bumps","orange-double-buns","orange-knit-hat","orange-shave","orange-tall-hat","periwinkle-cap","pink-puff","plaid-cap","rainbow-mohawk","red-gnome","rusty-cap","short-feathered-hat","stringy","super-stringy","swampy-bumps","swampy-crazy","swampy-double-bun","swampy-flattop","swampy-sidepart","swampy-single-bun","swept-orange","swept-purple","swept-teal","teal-gnome","teal-knit-hat","toadstool","tophat","truffle","vampire-head","wild-black","wild-orange","wild-white","wizard","yellow-flattop"],"boneHeadIds":["aqua-mohawk","aqua-puff","aqua-shave","aqua-sidepart","backward-cap","black-sidepart","blonde-pigtails","blue-pigtails","blue-shave","bowlcut","brain","crazy-blonde","dark-pigtails","dark-single-bun","dark-tall-hat","fast-food","fez","floppy-hat","fun-cap","grey-knit-hat","orange-bumps","orange-double-buns","orange-knit-hat","orange-shave","orange-tall-hat","periwinkle-cap","pink-puff","plaid-cap","rainbow-mohawk","red-gnome","rusty-cap","short-feathered-hat","stringy","super-stringy","swept-orange","swept-purple","swept-teal","swampy-bumps","swampy-crazy","swampy-double-bun","swampy-flattop","swampy-sidepart","swampy-single-bun","teal-gnome","teal-knit-hat","toadstool","tophat","truffle","vampire-head","wild-black","wild-orange","wild-white","wizard","yellow-flattop"],"sizes":[64,128,192],"speeds":[{"delay":250,"label":"Slow"},{"delay":120,"label":"Normal"},{"delay":80,"label":"Fast"},{"delay":50,"label":"Super fast"}]};
+  var CDN = CATALOG.cdn;
+  var KEYS = {
+    companion: "nekoadz:companion",
+    size: "nekoadz:size",
+    eyes: "nekoadz:eyes",
+    mouth: "nekoadz:mouth",
+    accI: "nekoadz:accessory-i",
+    accII: "nekoadz:accessory-ii",
+    head: "nekoadz:head",
+    clothes: "nekoadz:clothes",
+    speed: "nekoadz:speed",
+    looksBrown: "nekoadz:jftl-brown",
+    sweptExplorer: "nekoadz:swept-orange-explorer",
+  };
+
+  var BONE = { bone: 1, "blood-bone": 1, "ghost-bone": 1 };
+  var BODY_HEAD = { ape: 1, chimp: 1, gorilla: 1, toadbot: 1 };
+  var ALIEN_HEAD = {};
+  var BONE_HEAD = {};
+  (CATALOG.alienHeadIds || []).forEach(function (id) { ALIEN_HEAD[id] = 1; });
+  (CATALOG.boneHeadIds || []).forEach(function (id) { BONE_HEAD[id] = 1; });
+
+  var tokenCache = null;
+  var panelEl = null;
+  var tokenStatusEl = null;
+
+  function abs(url) {
+    if (!url) return "";
+    if (/^(?:https?:|data:|blob:)/i.test(url)) return url;
+    if (url.charAt(0) === "/") return CDN + url;
+    return CDN + "/" + url;
+  }
+
+  function liveAsset(url) {
+    return url && url.indexOf("/placeholders/") === -1 ? url : "";
+  }
+
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* private */ }
+  }
+
+  function findById(list, id, fallback) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) return list[i];
+    }
+    return fallback || list[0];
+  }
+
+  function isCigarette(id) {
+    return id === "short-cigarette" || id === "long-cigarette" || id === "just-for-the-looks";
+  }
+
+  function mouthIsOn() {
+    var id = storageGet(KEYS.mouth);
+    return Boolean(id && id !== "none");
+  }
+
+  function cigaretteIsOn() {
+    var id = storageGet(KEYS.accII);
+    if (id === null) return true; // default accessory II is short cigarette
+    return isCigarette(id);
+  }
+
+  function boneMouthOn() {
+    return mouthIsOn() || cigaretteIsOn();
+  }
+
+  function looksIsBrown() {
+    return storageGet(KEYS.looksBrown) === "1";
+  }
+
+  function sweptOrangeExplorerOn() {
+    return storageGet(KEYS.sweptExplorer) === "1";
+  }
+
+  function accessoryIIFileName(traitId) {
+    if (traitId === "just-for-the-looks" && looksIsBrown()) return "just-for-the-looks-brown";
+    return traitId;
+  }
+
+  function headFileName(traitId) {
+    if (traitId === "swept-orange" && sweptOrangeExplorerOn()) return "swept-orange-explorer";
+    return traitId;
+  }
+
+  function eyesFolder(companionId, hasMouth) {
+    if (BONE[companionId]) return hasMouth ? "bone-mouth" : "bone";
+    if (companionId === "alien") return "alien";
+    if (companionId === "toadbot") return "toadbot";
+    return "";
+  }
+
+  function accessoryIFolder(companionId, hasMouth, traitId) {
+    if (traitId === "fly-lick") {
+      if (companionId === "ape" || companionId === "chimp" || companionId === "toadbot") return companionId;
+      return "";
+    }
+    if (traitId === "drive-thru") {
+      if (BONE[companionId]) return "bone";
+      if (companionId === "alien") return "alien";
+      return "";
+    }
+    if (traitId !== "mysterious-hoodie") return "";
+    var folder = eyesFolder(companionId, hasMouth);
+    if (folder === "bone" || folder === "bone-mouth" || folder === "toadbot") return folder;
+    return "";
+  }
+
+  function accessoryIIFolder(companionId, hasMouthTrait, traitId) {
+    if (traitId === "earring") {
+      if (!BONE[companionId]) return "";
+      return hasMouthTrait ? "bone-mouth" : "bone";
+    }
+    if (traitId === "chocolate") {
+      if (companionId === "alien" && !hasMouthTrait) return "alien";
+      return "";
+    }
+    if (traitId === "shackles") return BONE[companionId] ? "bone" : "";
+    if (traitId === "blush") return companionId === "alien" ? "alien" : "";
+    if (
+      traitId !== "short-cigarette" &&
+      traitId !== "long-cigarette" &&
+      traitId !== "just-for-the-looks"
+    ) return "";
+    if (companionId === "alien") return hasMouthTrait ? "alien-mouth" : "alien";
+    if (companionId === "berry") return "berry";
+    return "";
+  }
+
+  function readCompanion() {
+    return findById(CATALOG.companions, storageGet(KEYS.companion), CATALOG.companions[0]);
+  }
+  function readEyes() { return findById(CATALOG.eyes, storageGet(KEYS.eyes), CATALOG.eyes[0]); }
+  function readMouth() { return findById(CATALOG.mouths, storageGet(KEYS.mouth), CATALOG.mouths[0]); }
+  function readAccI() { return findById(CATALOG.accessoryI, storageGet(KEYS.accI), CATALOG.accessoryI[0]); }
+  function readAccII() {
+    var fallback = CATALOG.accessoryII[1] || CATALOG.accessoryII[0];
+    var raw = storageGet(KEYS.accII);
+    if (raw === null) return fallback;
+    return findById(CATALOG.accessoryII, raw, fallback);
+  }
+  function readHead() { return findById(CATALOG.heads, storageGet(KEYS.head), CATALOG.heads[0]); }
+  function readClothes() { return findById(CATALOG.clothes, storageGet(KEYS.clothes), CATALOG.clothes[0]); }
+  function readSize() {
+    var n = Number(storageGet(KEYS.size));
+    return n === 64 || n === 192 ? n : 128;
+  }
+  function readSpeed() {
+    var n = Number(storageGet(KEYS.speed));
+    for (var i = 0; i < CATALOG.speeds.length; i++) {
+      if (CATALOG.speeds[i].delay === n) return n;
+    }
+    return 120;
+  }
+
+  function bodySheet(companion, hasMouth) {
+    companion = companion || readCompanion();
+    if (hasMouth === undefined) hasMouth = boneMouthOn();
+    if (hasMouth && BONE[companion.id]) return "/companions/" + companion.id + "-mouth.png";
+    return companion.sheet;
+  }
+
+  function eyesSheet(trait, companionId, hasMouth) {
+    trait = trait || readEyes();
+    companionId = companionId || readCompanion().id;
+    if (hasMouth === undefined) hasMouth = boneMouthOn();
+    if (!liveAsset(trait.sheet)) return "";
+    var folder = eyesFolder(companionId, hasMouth);
+    if (folder) return "/companions/eyes/" + folder + "/" + trait.id + ".png";
+    return trait.sheet;
+  }
+
+  function mouthSheet(trait, companionId) {
+    trait = trait || readMouth();
+    companionId = companionId || readCompanion().id;
+    if (!liveAsset(trait.sheet)) return "";
+    if (BONE[companionId]) return "/companions/mouths/bone/" + trait.id + ".png";
+    if (companionId === "alien") return "/companions/mouths/alien/" + trait.id + ".png";
+    return trait.sheet;
+  }
+
+  function accessoryISheet(trait, companionId, hasMouth) {
+    trait = trait || readAccI();
+    companionId = companionId || readCompanion().id;
+    if (hasMouth === undefined) hasMouth = boneMouthOn();
+    if (!liveAsset(trait.sheet)) return "";
+    var folder = accessoryIFolder(companionId, hasMouth, trait.id);
+    if (folder) return "/companions/accessories-i/" + folder + "/" + trait.id + ".png";
+    return trait.sheet;
+  }
+
+  function accessoryIISheet(trait, companionId, hasMouthTrait) {
+    trait = trait || readAccII();
+    companionId = companionId || readCompanion().id;
+    if (hasMouthTrait === undefined) hasMouthTrait = readMouth().id !== "none";
+    if (trait.id === "chocolate" && BONE[companionId]) return "";
+    if (!liveAsset(trait.sheet)) return "";
+    var folder = accessoryIIFolder(companionId, hasMouthTrait, trait.id);
+    var file = accessoryIIFileName(trait.id);
+    if (folder) return "/companions/accessories-ii/" + folder + "/" + file + ".png";
+    if (file !== trait.id) return "/companions/accessories-ii/" + file + ".png";
+    return trait.sheet;
+  }
+
+  function headSheet(trait, companionId, mouthOn) {
+    trait = trait || readHead();
+    companionId = companionId || readCompanion().id;
+    if (mouthOn === undefined) mouthOn = boneMouthOn();
+    if (trait.id === "none") return "";
+    var folder = "";
+    if (companionId === "alien") folder = "alien";
+    else if (BONE[companionId]) folder = mouthOn ? "bone-mouth" : "bone";
+    else if (BODY_HEAD[companionId]) folder = companionId;
+    if (folder) {
+      if (companionId === "alien" && !ALIEN_HEAD[trait.id]) return "";
+      if ((BONE[companionId] || BODY_HEAD[companionId]) && !BONE_HEAD[trait.id]) return "";
+      return "/companions/heads/" + folder + "/" + trait.id + ".png";
+    }
+    var file = headFileName(trait.id);
+    if (file !== trait.id) return "/companions/heads/" + file + ".png";
+    return liveAsset(trait.sheet) ? trait.sheet : "";
+  }
+
+  function clothesSheet(trait) {
+    trait = trait || readClothes();
+    return liveAsset(trait.sheet) || "";
+  }
+
+  function eyesThumb(trait, companionId, hasMouth) {
+    trait = trait || readEyes();
+    companionId = companionId || readCompanion().id;
+    if (hasMouth === undefined) hasMouth = boneMouthOn();
+    if (!liveAsset(trait.thumb) || !liveAsset(trait.sheet)) return "";
+    var folder = eyesFolder(companionId, hasMouth);
+    if (folder) return "/companions/eyes/" + folder + "/thumbs/" + trait.id + ".png";
+    return trait.thumb;
+  }
+
+  function mouthThumb(trait, companionId) {
+    trait = trait || readMouth();
+    companionId = companionId || readCompanion().id;
+    if (!liveAsset(trait.thumb)) return "";
+    if (BONE[companionId]) return "/companions/mouths/bone/thumbs/" + trait.id + ".png";
+    if (companionId === "alien") return "/companions/mouths/alien/thumbs/" + trait.id + ".png";
+    return trait.thumb;
+  }
+
+  function accessoryIThumb(trait, companionId, hasMouth) {
+    trait = trait || readAccI();
+    companionId = companionId || readCompanion().id;
+    if (hasMouth === undefined) hasMouth = boneMouthOn();
+    if (!liveAsset(trait.thumb) || !liveAsset(trait.sheet)) return "";
+    var folder = accessoryIFolder(companionId, hasMouth, trait.id);
+    if (folder) return "/companions/accessories-i/" + folder + "/thumbs/" + trait.id + ".png";
+    return trait.thumb;
+  }
+
+  function accessoryIIThumb(trait, companionId, hasMouthTrait) {
+    trait = trait || readAccII();
+    companionId = companionId || readCompanion().id;
+    if (hasMouthTrait === undefined) hasMouthTrait = readMouth().id !== "none";
+    if (trait.id === "chocolate" && BONE[companionId]) return "";
+    if (!liveAsset(trait.thumb) || !liveAsset(trait.sheet)) return "";
+    var folder = accessoryIIFolder(companionId, hasMouthTrait, trait.id);
+    var file = accessoryIIFileName(trait.id);
+    if (folder) return "/companions/accessories-ii/" + folder + "/thumbs/" + file + ".png";
+    if (file !== trait.id) return "/companions/accessories-ii/thumbs/" + file + ".png";
+    return trait.thumb;
+  }
+
+  function headThumb(trait, companionId, mouthOn) {
+    var sheet = headSheet(trait, companionId, mouthOn);
+    if (!sheet) return "";
+    return sheet.replace(/\.png$/, "").replace(/\/([^/]+)$/, "/thumbs/$1.png");
+  }
+
+  function clothesThumb(trait) {
+    trait = trait || readClothes();
+    return liveAsset(trait.thumb) || "";
+  }
+
+  function accessoryIIForCompanion(id, companionId) {
+    if (id === "chocolate" && BONE[companionId]) return "none";
+    return id;
+  }
+
+  function layers() {
+    var companion = readCompanion();
+    var mouth = readMouth();
+    var hasMouthTrait = mouth.id !== "none";
+    var hasMouth = boneMouthOn();
+    return {
+      cat: abs(bodySheet(companion, hasMouth)),
+      overlay: abs(eyesSheet(readEyes(), companion.id, hasMouth)),
+      mouth: abs(mouthSheet(mouth, companion.id)),
+      acci: abs(accessoryISheet(readAccI(), companion.id, hasMouth)),
+      accii: abs(accessoryIISheet(readAccII(), companion.id, hasMouthTrait)),
+      head: abs(headSheet(readHead(), companion.id, hasMouth)),
+      clothes: abs(clothesSheet(readClothes())),
+      size: String(readSize()),
+      delay: String(readSpeed()),
+    };
+  }
+
+  function emitLayers() {
+    var L = layers();
+    window.dispatchEvent(new CustomEvent("nekoadz:companion", { detail: L.cat }));
+    window.dispatchEvent(new CustomEvent("nekoadz:eyes", { detail: L.overlay }));
+    window.dispatchEvent(new CustomEvent("nekoadz:mouth", { detail: L.mouth }));
+    window.dispatchEvent(new CustomEvent("nekoadz:accessory-i", { detail: L.acci }));
+    window.dispatchEvent(new CustomEvent("nekoadz:accessory-ii", { detail: L.accii }));
+    window.dispatchEvent(new CustomEvent("nekoadz:head", { detail: L.head }));
+    window.dispatchEvent(new CustomEvent("nekoadz:clothes", { detail: L.clothes }));
+    window.dispatchEvent(new CustomEvent("nekoadz:size", { detail: Number(L.size) }));
+    window.dispatchEvent(new CustomEvent("nekoadz:speed", { detail: Number(L.delay) }));
+  }
+
+  function stop() {
+    var script = document.getElementById("oneko-script");
+    if (script) script.remove();
+    var el = document.getElementById("oneko");
+    if (el) el.remove();
+  }
+
+  function start() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    stop();
+    var L = layers();
+    var script = document.createElement("script");
+    script.id = "oneko-script";
+    script.src = "nekoadz/oneko.js?v=companion-1";
+    script.dataset.cdn = CDN;
+    script.dataset.cat = L.cat;
+    script.dataset.size = L.size;
+    script.dataset.delay = L.delay;
+    if (L.overlay) script.dataset.overlay = L.overlay;
+    if (L.mouth) script.dataset.mouth = L.mouth;
+    if (L.acci) script.dataset.acci = L.acci;
+    if (L.accii) script.dataset.accii = L.accii;
+    if (L.head) script.dataset.head = L.head;
+    if (L.clothes) script.dataset.clothes = L.clothes;
+    document.body.appendChild(script);
+  }
+
+  function setTrait(key, id) {
+    storageSet(key, id);
+    if (document.getElementById("oneko")) emitLayers();
+    updatePreview();
+  }
+
+  function optionHtml(list, selected, thumbFn) {
+    var companionId = readCompanion().id;
+    var hasMouth = boneMouthOn();
+    var hasMouthTrait = readMouth().id !== "none";
+    return list.map(function (item) {
+      var thumb = thumbFn ? thumbFn(item, companionId, hasMouth, hasMouthTrait) : "";
+      var sel = item.id === selected ? " selected" : "";
+      var label = item.name || item.id;
+      if (thumb) {
+        return '<option value="' + item.id + '"' + sel + ' data-thumb="' + abs(thumb) + '">' + label + "</option>";
+      }
+      return '<option value="' + item.id + '"' + sel + ">" + label + "</option>";
+    }).join("");
+  }
+
+  function buildPanel() {
+    if (panelEl) return panelEl;
+    var dialog = document.createElement("dialog");
+    dialog.id = "toad-customize";
+    dialog.className = "toad-customize";
+    dialog.innerHTML =
+      '<form method="dialog" class="toad-customize-card">' +
+      '<div class="toad-customize-head">' +
+      "<div><p class=\"toad-customize-kicker\">Nekoadz</p><h2>Customize</h2>" +
+      "<p class=\"toad-customize-lede\">Body, traits, size, and speed — same stack as nekoadz.vercel.app.</p></div>" +
+      '<button type="submit" class="toad-customize-close" value="close" aria-label="Close customize">×</button>' +
+      "</div>" +
+      '<div class="toad-customize-preview" id="toad-preview" aria-hidden="true"></div>' +
+      '<div class="toad-customize-rows" id="toad-rows"></div>' +
+      '<div class="toad-customize-token">' +
+      '<label for="toad-token">Token #</label>' +
+      '<div class="toad-token-row">' +
+      '<input id="toad-token" type="number" min="1" max="6969" value="1" inputmode="numeric">' +
+      '<button type="button" class="btn btn-ghost" id="toad-token-go">Load</button>' +
+      '<button type="button" class="btn btn-ghost" id="toad-token-random">Random</button>' +
+      "</div>" +
+      '<p class="toad-token-status" id="toad-token-status"></p>' +
+      "</div>" +
+      '<div class="toad-customize-actions">' +
+      '<button type="button" class="btn" id="toad-apply-spawn">Spawn</button>' +
+      '<a class="btn btn-ghost" href="https://nekoadz.vercel.app/" target="_blank" rel="noopener noreferrer">Open Nekoadz</a>' +
+      "</div>" +
+      "</form>";
+    document.body.appendChild(dialog);
+    panelEl = dialog;
+    tokenStatusEl = dialog.querySelector("#toad-token-status");
+
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("change", onCustomizeChange);
+
+    dialog.querySelector("#toad-apply-spawn").addEventListener("click", function () {
+      document.documentElement.dataset.toad = "on";
+      try { localStorage.setItem("toad-companion", "on"); } catch (e) {}
+      var toggle = document.getElementById("toad-toggle");
+      if (toggle) {
+        toggle.setAttribute("aria-pressed", "true");
+        toggle.setAttribute("aria-label", "Hide the cursor toad");
+      }
+      start();
+      dialog.close();
+    });
+
+    dialog.querySelector("#toad-token-go").addEventListener("click", function () {
+      var id = Number(dialog.querySelector("#toad-token").value);
+      applyToken(id);
+    });
+    dialog.querySelector("#toad-token-random").addEventListener("click", function () {
+      applyToken(1 + Math.floor(Math.random() * 6969));
+    });
+
+    syncPanel();
+    return dialog;
+  }
+
+  function row(label, controlHtml) {
+    return '<div class="toad-row"><span>' + label + "</span>" + controlHtml + "</div>";
+  }
+
+  function selectControl(id, html) {
+    return '<select id="' + id + '" class="toad-select">' + html + "</select>";
+  }
+
+  function syncPanel() {
+    if (!panelEl) return;
+    var rows = panelEl.querySelector("#toad-rows");
+    var companion = readCompanion();
+    var mouthy = boneMouthOn();
+    var mouthTrait = readMouth().id !== "none";
+
+    rows.innerHTML =
+      row("Body", selectControl("toad-body", optionHtml(CATALOG.companions, companion.id, function (item) {
+        return item.thumb;
+      }))) +
+      row("Eyes", selectControl("toad-eyes", optionHtml(CATALOG.eyes, readEyes().id, function (item, cid) {
+        return eyesThumb(item, cid, mouthy);
+      }))) +
+      row("Mouth", selectControl("toad-mouth", optionHtml(CATALOG.mouths, readMouth().id, function (item, cid) {
+        return mouthThumb(item, cid);
+      }))) +
+      row("Accessory I", selectControl("toad-acci", optionHtml(CATALOG.accessoryI, readAccI().id, function (item, cid) {
+        return accessoryIThumb(item, cid, mouthy);
+      }))) +
+      row("Accessory II", selectControl("toad-accii", optionHtml(CATALOG.accessoryII, readAccII().id, function (item, cid) {
+        return accessoryIIThumb(item, cid, mouthTrait);
+      }))) +
+      row("Head", selectControl("toad-head", optionHtml(CATALOG.heads, readHead().id, function (item, cid) {
+        return headThumb(item, cid, mouthy);
+      }))) +
+      row("Clothes", selectControl("toad-clothes", optionHtml(CATALOG.clothes, readClothes().id, function (item) {
+        return clothesThumb(item);
+      }))) +
+      row("Size", selectControl("toad-size", CATALOG.sizes.map(function (px) {
+        return '<option value="' + px + '"' + (px === readSize() ? " selected" : "") + ">" + px + "px</option>";
+      }).join(""))) +
+      row("Speed", selectControl("toad-speed", CATALOG.speeds.map(function (item) {
+        return '<option value="' + item.delay + '"' + (item.delay === readSpeed() ? " selected" : "") + ">" + item.label + "</option>";
+      }).join("")));
+
+    updatePreview();
+  }
+
+  function onCustomizeChange(event) {
+    var el = event.target;
+    if (!el || !el.id) return;
+    var map = {
+      "toad-body": KEYS.companion,
+      "toad-eyes": KEYS.eyes,
+      "toad-mouth": KEYS.mouth,
+      "toad-acci": KEYS.accI,
+      "toad-accii": KEYS.accII,
+      "toad-head": KEYS.head,
+      "toad-clothes": KEYS.clothes,
+      "toad-size": KEYS.size,
+      "toad-speed": KEYS.speed,
+    };
+    var key = map[el.id];
+    if (!key) return;
+    var value = el.value;
+    if (key === KEYS.companion) {
+      var nextAcc = accessoryIIForCompanion(readAccII().id, value);
+      storageSet(KEYS.accII, nextAcc);
+      storageSet(key, value);
+      if (document.getElementById("oneko")) emitLayers();
+      syncPanel();
+      return;
+    }
+    if (key === KEYS.mouth || key === KEYS.accII) {
+      storageSet(key, value);
+      if (document.getElementById("oneko")) emitLayers();
+      syncPanel();
+      return;
+    }
+    if (key === KEYS.size || key === KEYS.speed) {
+      storageSet(key, String(value));
+      if (document.getElementById("oneko")) {
+        if (key === KEYS.size) window.dispatchEvent(new CustomEvent("nekoadz:size", { detail: Number(value) }));
+        else window.dispatchEvent(new CustomEvent("nekoadz:speed", { detail: Number(value) }));
+      }
+      updatePreview();
+      return;
+    }
+    setTrait(key, value);
+  }
+
+  function updatePreview() {
+    if (!panelEl) return;
+    var box = panelEl.querySelector("#toad-preview");
+    var companion = readCompanion();
+    var mouthy = boneMouthOn();
+    var mouthTrait = readMouth().id !== "none";
+    var layers = [];
+    var body = companion.thumb;
+    var mouth = mouthThumb(readMouth(), companion.id);
+    var eyes = eyesThumb(readEyes(), companion.id, mouthy);
+    var a1 = accessoryIThumb(readAccI(), companion.id, mouthy);
+    var a2 = accessoryIIThumb(readAccII(), companion.id, mouthTrait);
+    var head = headThumb(readHead(), companion.id, mouthy);
+    var clothes = clothesThumb(readClothes());
+    [body, clothes, head, mouth, eyes, a1, a2].forEach(function (url) {
+      if (url) layers.push('<img src="' + abs(url) + '" alt="" width="96" height="96">');
+    });
+    box.innerHTML = layers.join("") || "";
+  }
+
+  function byName(list, name, fallback) {
+    if (!name) return fallback;
+    var key = String(name).toLowerCase();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name.toLowerCase() === key) return list[i];
+    }
+    return fallback;
+  }
+
+  var BODY_ALIASES = {
+    bones: "bone",
+    "blood bones": "blood-bone",
+    "ghost bones": "ghost-bone",
+    "blue cat": "cat-blue",
+    "gremplin blue": "gremplin-a",
+    "gremplin green": "gremplin-b",
+    "big ghost": "big-ghost",
+  };
+
+  function resolveBodyName(name) {
+    if (!name) return CATALOG.companions[0].id;
+    var alias = BODY_ALIASES[String(name).toLowerCase()];
+    if (alias) return alias;
+    return byName(CATALOG.companions, name, CATALOG.companions[0]).id;
+  }
+
+  function loadTokens() {
+    if (tokenCache) return Promise.resolve(tokenCache);
+    return fetch(CDN + "/tokens.json?v=portfolio")
+      .then(function (res) {
+        if (!res.ok) throw new Error("Could not load token metadata");
+        return res.json();
+      })
+      .then(function (rows) {
+        tokenCache = rows;
+        return rows;
+      });
+  }
+
+  function applyToken(id) {
+    id = Math.max(1, Math.min(6969, Math.floor(Number(id) || 1)));
+    if (panelEl) panelEl.querySelector("#toad-token").value = String(id);
+    if (tokenStatusEl) tokenStatusEl.textContent = "Loading #" + id + "…";
+    loadTokens()
+      .then(function (rows) {
+        var row = rows[id - 1];
+        if (!row) throw new Error("Missing token");
+        var body = resolveBodyName(row.Body);
+        var eyes = byName(CATALOG.eyes, row.Eyes, CATALOG.eyes[0]).id;
+        var mouth = byName(CATALOG.mouths, row.Mouth, CATALOG.mouths[0]).id;
+        var accI = byName(CATALOG.accessoryI, row["Accessory I"], CATALOG.accessoryI[0]).id;
+        var accII = byName(CATALOG.accessoryII, row["Accessory II"], CATALOG.accessoryII[0]).id;
+        accII = accessoryIIForCompanion(accII, body);
+        var head = byName(CATALOG.heads, row.Head, CATALOG.heads[0]).id;
+        var clothes = byName(CATALOG.clothes, row.Clothes, CATALOG.clothes[0]).id;
+        storageSet(KEYS.companion, body);
+        storageSet(KEYS.eyes, eyes);
+        storageSet(KEYS.mouth, mouth);
+        storageSet(KEYS.accI, accI);
+        storageSet(KEYS.accII, accII);
+        storageSet(KEYS.head, head);
+        storageSet(KEYS.clothes, clothes);
+        if (document.getElementById("oneko")) emitLayers();
+        syncPanel();
+        if (tokenStatusEl) tokenStatusEl.textContent = "#" + id + " loaded";
+      })
+      .catch(function (err) {
+        if (tokenStatusEl) tokenStatusEl.textContent = err.message || "Could not load token";
+      });
+  }
+
+  function openCustomize() {
+    var dialog = buildPanel();
+    syncPanel();
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  }
+
+  window.onekoCompanion = {
+    start: start,
+    stop: stop,
+    openCustomize: openCustomize,
+    layers: layers,
+  };
+})();
