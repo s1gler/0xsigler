@@ -385,6 +385,24 @@
     window.dispatchEvent(new CustomEvent("nekoadz:speed", { detail: Number(L.delay) }));
   }
 
+  function refreshSpawnUi() {
+    updateSpawnButton();
+    updateCoverflowTransforms();
+    updateSummary();
+  }
+
+  function setHeaderToad(on) {
+    document.documentElement.dataset.toad = on ? "on" : "off";
+    try {
+      localStorage.setItem("toad-companion", on ? "on" : "off");
+    } catch (e) {}
+    var toggle = document.getElementById("toad-toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+      toggle.setAttribute("aria-label", on ? "Hide the cursor toad" : "Show the cursor toad");
+    }
+  }
+
   function stop() {
     var script = document.getElementById("oneko-script");
     if (script) script.remove();
@@ -409,6 +427,12 @@
     if (L.accii) script.dataset.accii = L.accii;
     if (L.head) script.dataset.head = L.head;
     if (L.clothes) script.dataset.clothes = L.clothes;
+    script.onload = function () {
+      refreshSpawnUi();
+    };
+    script.onerror = function () {
+      refreshSpawnUi();
+    };
     document.body.appendChild(script);
   }
 
@@ -521,26 +545,13 @@
       var spawned = Boolean(document.getElementById("oneko"));
       if (spawned) {
         stop();
-        document.documentElement.dataset.toad = "off";
-        try { localStorage.setItem("toad-companion", "off"); } catch (e) {}
-        var toggle = document.getElementById("toad-toggle");
-        if (toggle) {
-          toggle.setAttribute("aria-pressed", "false");
-          toggle.setAttribute("aria-label", "Show the cursor toad");
-        }
+        setHeaderToad(false);
+        refreshSpawnUi();
       } else {
-        document.documentElement.dataset.toad = "on";
-        try { localStorage.setItem("toad-companion", "on"); } catch (e) {}
-        var toggleOn = document.getElementById("toad-toggle");
-        if (toggleOn) {
-          toggleOn.setAttribute("aria-pressed", "true");
-          toggleOn.setAttribute("aria-label", "Hide the cursor toad");
-        }
+        setHeaderToad(true);
         start();
+        refreshSpawnUi();
       }
-      updateSpawnButton();
-      updateCoverflowTransforms();
-      updateSummary();
     });
 
     dialog.querySelector("#toad-open-traits").addEventListener("click", function () {
@@ -803,10 +814,23 @@
 
   function onTileClick(id, index) {
     if (drag.locked) return;
+    var spawned = Boolean(document.getElementById("oneko"));
+    var selectedId = COMPANIONS[Math.round(wrap(spinRef)) % LEN].id;
+    if (spawned && id === selectedId) {
+      stop();
+      setHeaderToad(false);
+      refreshSpawnUi();
+      return;
+    }
     var next = wrap(Math.round(spinRef) + shortest(spinRef, index));
     spinRef = next;
     spin = next;
     commitBody(id);
+    if (!spawned) {
+      setHeaderToad(true);
+      start();
+      refreshSpawnUi();
+    }
   }
 
 
