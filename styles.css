@@ -520,9 +520,17 @@ html[data-toad="off"] .knob {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.75rem;
+}
+
+.art-grid li {
+  flex: 0 1 calc((100% - 4 * 0.75rem) / 5);
+  width: calc((100% - 4 * 0.75rem) / 5);
+  max-width: 180px;
+  min-width: 112px;
 }
 
 .art-grid a {
@@ -607,14 +615,23 @@ html[data-toad="off"] .knob {
     max-width: 28rem;
   }
 
-  .art-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .art-grid li {
+    flex-basis: calc((100% - 2 * 0.75rem) / 3);
+    width: calc((100% - 2 * 0.75rem) / 3);
+    max-width: none;
   }
 
   .hero h1,
   .about h2,
   .archive h2 {
     max-width: 12ch;
+  }
+}
+
+@media (max-width: 480px) {
+  .art-grid li {
+    flex-basis: calc((100% - 0.75rem) / 2);
+    width: calc((100% - 0.75rem) / 2);
   }
 }
 
