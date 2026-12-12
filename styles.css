@@ -263,19 +263,29 @@ main {
 }
 
 .toad-customize {
+  --nk-bg: #000000;
+  --nk-surface: #101010;
+  --nk-elevated: #1a1a1a;
+  --nk-fg: #f3f3f0;
+  --nk-muted: #8b8e7a;
+  --nk-subtle: #5c5e4e;
+  --nk-primary: #c4da53;
+  --nk-primary-fg: #111200;
+  --nk-border: #26281c;
+  --nk-danger: #e95f2a;
   width: min(calc(100vw - 0.75rem), 28rem);
   max-height: min(96dvh, 52rem);
   margin: auto;
   padding: 0;
-  border: 1px solid #222;
+  border: 1px solid var(--nk-border);
   border-radius: 1.1rem;
-  background: #000;
-  color: #fff;
+  background: var(--nk-bg);
+  color: var(--nk-fg);
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
 }
 
 .toad-customize::backdrop {
-  background: rgba(0, 0, 0, 0.78);
+  background: color-mix(in srgb, var(--nk-bg, #000) 78%, transparent);
 }
 
 .toad-picker-shell {
@@ -297,10 +307,10 @@ main {
   flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid #333;
+  border: 1px solid var(--nk-border);
   border-radius: 0.65rem;
-  background: #111;
-  color: #bbb;
+  background: var(--nk-surface);
+  color: var(--nk-muted);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
@@ -319,10 +329,10 @@ main {
   width: 2.5rem;
   height: 2.5rem;
   margin-top: -1.25rem;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--nk-border);
   border-radius: 0.55rem;
-  background: #141414;
-  color: #fff;
+  background: var(--nk-elevated);
+  color: var(--nk-fg);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
@@ -368,7 +378,7 @@ main {
   overflow: hidden;
   border: 2px solid transparent;
   border-radius: 0.85rem;
-  background: #111;
+  background: var(--nk-elevated);
   transform-style: preserve-3d;
   backface-visibility: hidden;
   transition-property: transform, opacity;
@@ -381,11 +391,11 @@ main {
 
 .coverflow-item.is-active,
 .coverflow-item.is-spawned {
-  border-color: #d6ff4a;
+  border-color: var(--nk-primary);
 }
 
 .coverflow-item.is-spawned {
-  box-shadow: 0 0 0 2px rgba(214, 255, 74, 0.35);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--nk-primary) 40%, transparent);
 }
 
 .coverflow-bg {
@@ -437,7 +447,7 @@ main {
   margin: 0;
   max-width: 22rem;
   text-align: center;
-  color: #b8d84a;
+  color: var(--nk-primary);
   font-family: var(--display);
   font-size: 0.95rem;
   line-height: 1.25;
@@ -468,16 +478,20 @@ main {
   gap: 0.4rem;
   min-height: 2.45rem;
   padding: 0.45rem 0.9rem;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--nk-border);
   border-radius: 0.7rem;
-  background: #161616;
-  color: #fff;
+  background: var(--nk-elevated);
+  color: var(--nk-fg);
   font-family: var(--display);
   font-size: 0.92rem;
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+.nk-btn:hover {
+  background: var(--nk-surface);
 }
 
 .toad-picker-tools .nk-btn {
@@ -493,9 +507,14 @@ main {
 }
 
 .nk-btn-primary {
-  background: #d6ff4a;
-  border-color: #d6ff4a;
-  color: #0a0a0a;
+  background: var(--nk-primary);
+  border-color: var(--nk-primary);
+  color: var(--nk-primary-fg);
+}
+
+.nk-btn-primary:hover {
+  opacity: 0.92;
+  background: var(--nk-primary);
 }
 
 .nk-btn-spawn {
@@ -506,7 +525,7 @@ main {
   margin: 0.15rem 0 0;
   max-width: 18rem;
   text-align: center;
-  color: #ddd;
+  color: var(--nk-fg);
   font-family: var(--display);
   font-size: 0.72rem;
   line-height: 1.35;
@@ -518,10 +537,18 @@ main {
   max-height: min(90dvh, 40rem);
   margin: auto;
   padding: 0;
-  border: 1px solid #2a2a2a;
+  border: 1px solid var(--nk-border);
   border-radius: 1rem;
-  background: #0c0c0c;
-  color: #fff;
+  background: var(--nk-bg);
+  color: var(--nk-fg);
+  --nk-bg: #000000;
+  --nk-surface: #101010;
+  --nk-elevated: #1a1a1a;
+  --nk-fg: #f3f3f0;
+  --nk-muted: #8b8e7a;
+  --nk-primary: #c4da53;
+  --nk-primary-fg: #111200;
+  --nk-border: #26281c;
 }
 
 .toad-sheet::backdrop {
@@ -546,7 +573,7 @@ main {
 
 .toad-customize-kicker {
   margin: 0;
-  color: #d6ff4a;
+  color: var(--nk-primary);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -564,7 +591,7 @@ main {
 
 .toad-customize-lede {
   margin: 0.45rem 0 0;
-  color: #9a9a9a;
+  color: var(--nk-muted);
   font-size: 0.82rem;
   line-height: 1.4;
 }
@@ -573,10 +600,10 @@ main {
   flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid #333;
+  border: 1px solid var(--nk-border);
   border-radius: 0.65rem;
   background: transparent;
-  color: #bbb;
+  color: var(--nk-muted);
   font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
@@ -585,10 +612,10 @@ main {
 .toad-customize-rows {
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(148, 175, 164, 0.18);
+  border: 1px solid var(--nk-border);
   border-radius: 0.85rem;
   overflow: hidden;
-  background: rgba(16, 22, 20, 0.55);
+  background: color-mix(in srgb, var(--nk-elevated) 55%, transparent);
 }
 
 .toad-row {
@@ -597,7 +624,7 @@ main {
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.55rem 0.7rem;
-  border-top: 1px solid rgba(148, 175, 164, 0.12);
+  border-top: 1px solid color-mix(in srgb, var(--nk-border) 70%, transparent);
 }
 
 .toad-row:first-child {
@@ -606,7 +633,7 @@ main {
 
 .toad-row > span {
   flex: none;
-  color: var(--muted);
+  color: var(--nk-muted);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
@@ -616,10 +643,10 @@ main {
   min-width: 0;
   height: 1.85rem;
   padding: 0 0.55rem;
-  border: 1px solid rgba(148, 175, 164, 0.28);
+  border: 1px solid var(--nk-border);
   border-radius: 999px;
-  background: #070908;
-  color: var(--text);
+  background: var(--nk-bg);
+  color: var(--nk-fg);
   font: inherit;
   font-size: 0.78rem;
 }
@@ -646,17 +673,17 @@ main {
   min-width: 0;
   height: 2.35rem;
   padding: 0 0.7rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--nk-border);
   border-radius: 0.65rem;
-  background: #070908;
-  color: var(--text);
+  background: var(--nk-bg);
+  color: var(--nk-fg);
   font: inherit;
 }
 
 .toad-token-status {
   margin: 0;
   min-height: 1.1em;
-  color: var(--muted);
+  color: var(--nk-muted);
   font-size: 0.75rem;
 }
 
