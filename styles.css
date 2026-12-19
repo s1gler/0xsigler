@@ -199,6 +199,7 @@ main {
   padding: 0.3rem 0.95rem 0.3rem 0.8rem;
   color: var(--text);
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .toad-customize-btn:hover,
@@ -891,6 +892,69 @@ html:not(.has-motion) .btn-primary:active {
   color: inherit;
 }
 
+.shot-fallback {
+  display: block;
+}
+
+.shot.is-live .shot-fallback {
+  display: none;
+}
+
+.arcade-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  background:
+    radial-gradient(120% 90% at 78% 18%, rgba(168, 72, 214, 0.22), transparent 46%),
+    radial-gradient(80% 70% at 12% 80%, rgba(94, 239, 212, 0.1), transparent 50%),
+    #070908;
+  touch-action: none;
+}
+
+.arcade-stage[hidden] {
+  display: none;
+}
+
+.arcade-view {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.arcade-view:active {
+  cursor: grabbing;
+}
+
+.arcade-game {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arcade-hint {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  margin: 0;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 239, 212, 0.35);
+  background: rgba(7, 9, 8, 0.82);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hint-mob {
+  display: none;
+}
+
 .shot figcaption {
   position: absolute;
   left: 0.8rem;
@@ -903,6 +967,17 @@ html:not(.has-motion) .btn-primary:active {
   font-size: 0.82rem;
   font-weight: 700;
   pointer-events: none;
+  z-index: 2;
+}
+
+.shot figcaption a {
+  color: inherit;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.shot figcaption a:hover {
+  color: #e7ff8a;
 }
 
 .about,
@@ -1143,6 +1218,24 @@ html:not(.has-motion) .btn-primary:active {
 }
 
 @media (max-width: 720px) {
+  .arcade-stage {
+    aspect-ratio: 4 / 5;
+  }
+
+  .arcade-hint {
+    right: 0.65rem;
+    bottom: 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .hint-desk {
+    display: none;
+  }
+
+  .hint-mob {
+    display: inline;
+  }
+
   .toad-customize-btn {
     padding-left: 0.7rem;
     padding-right: 0.8rem;
@@ -1164,9 +1257,9 @@ html:not(.has-motion) .btn-primary:active {
   }
 
   .toad-customize-btn {
-    padding-left: 0.6rem;
-    padding-right: 0.7rem;
-    font-size: 0.78rem;
+    padding-left: 0.55rem;
+    padding-right: 0.62rem;
+    font-size: 0.76rem;
   }
 }
 
@@ -1235,6 +1328,12 @@ html.has-motion .btn-primary:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .arcade-stage,
+  .arcade-view,
+  .arcade-hint {
+    display: none;
+  }
+
   .collection:hover,
   .art-grid a:hover,
   .footer-links a:hover,

@@ -28,17 +28,15 @@
   <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
   <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
 
-  <link rel="stylesheet" href="styles.css?v=header-pacing">
+  <link rel="stylesheet" href="styles.css?v=arcade-cabinet">
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("toad-companion");
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var fine = window.matchMedia("(pointer: fine)").matches;
-        var on = saved === "on" || (saved !== "off" && fine && !reduce);
+        var on = saved === "on";
         document.documentElement.dataset.toad = on ? "on" : "off";
       } catch (err) {
-        document.documentElement.dataset.toad = "on";
+        document.documentElement.dataset.toad = "off";
       }
     })();
   </script>
@@ -50,13 +48,13 @@
     <div class="header-bar wrap">
       <a class="wordmark" href="#top"><span class="accent">0x</span>sigler</a>
       <div class="toad-controls">
-        <div class="toad-tab" role="group" aria-label="Cursor toad">
-          <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
+        <div class="toad-tab" role="group" aria-label="Cursor Nekoad">
+          <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="false" aria-label="Show the cursor Nekoad">
             <span class="switch" aria-hidden="true"><span class="knob"></span></span>
           </button>
           <span class="toad-tab-sep" aria-hidden="true"></span>
-          <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize" aria-label="Customize toad">
-            Toad
+          <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize" aria-label="Customize Nekoad">
+            Nekoad
           </button>
         </div>
       </div>
@@ -76,8 +74,8 @@
         <p class="tagline">Small, warty, amphibious creatures that slipped a tyrant's pond and kept walking until they found a cursor to sit beside.</p>
       </div>
 
-      <figure class="shot">
-        <a href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">
+      <figure class="shot" id="nekoadz-cabinet">
+        <a class="shot-fallback" href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">
           <img
             src="media/nekoadz/numba.jpg"
             width="1400"
@@ -86,7 +84,14 @@
             decoding="async"
             fetchpriority="high">
         </a>
-        <figcaption>Numba Go Up</figcaption>
+        <div class="arcade-stage" hidden>
+          <canvas class="arcade-view" tabindex="0" aria-label="Nekoadz arcade cabinet. Drag to rotate. Tap the screen or press Space to play Numba Go Up."></canvas>
+          <canvas class="arcade-game" width="320" height="240" aria-hidden="true"></canvas>
+          <p class="arcade-hint"><span class="hint-desk">Play · Arrow keys · Drag to rotate</span><span class="hint-mob">Tap to play · Drag to rotate</span></p>
+        </div>
+        <figcaption>
+          <a href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">Numba Go Up<span class="sr-only"> (opens in a new tab)</span></a>
+        </figcaption>
       </figure>
 
       <div class="feature-cta">
@@ -256,8 +261,9 @@
     </div>
   </footer>
 
-  <script src="nekoadz/companion.js?v=spawn-cycle" defer></script>
-  <script src="site.js?v=header-pacing" defer></script>
+  <script src="nekoadz/companion.js?v=nekoad-off" defer></script>
+  <script src="site.js?v=arcade-cabinet" defer></script>
+  <script type="module" src="nekoadz/arcade.js?v=cabinet-3d"></script>
   <script async src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js" integrity="sha384-rVNbiu5RyqVMla9qSIxxjT+ZfjWVul+pERGTqwEBgQRRHfZT+2md5BvDpQ11LFIs" crossorigin="anonymous" onload="window.startSiteMotion && window.startSiteMotion()"></script>
 </body>
 </html>
