@@ -131,9 +131,9 @@ main {
 .header-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.75rem;
   min-height: var(--header);
-  position: relative;
 }
 
 .wordmark {
@@ -142,7 +142,8 @@ main {
   font-weight: 700;
   letter-spacing: -0.04em;
   font-size: 1.15rem;
-  margin-right: auto;
+  white-space: nowrap;
+  flex: none;
 }
 
 .wordmark:hover,
@@ -154,99 +155,10 @@ main {
   color: var(--green);
 }
 
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 1.35rem;
-}
-
-.nav a {
-  position: relative;
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.12rem;
-  width: 1.15rem;
-  height: 2px;
-  background: var(--green);
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
-}
-
-.nav a:hover,
-.nav a:focus-visible {
-  color: var(--text);
-}
-
-.nav a:hover::after,
-.nav a:focus-visible::after {
-  transform: scaleX(1);
-}
-
-.menu-toggle {
-  display: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--text);
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.bars,
-.bars::before,
-.bars::after {
-  display: block;
-  width: 1rem;
-  height: 2px;
-  background: currentColor;
-  border-radius: 2px;
-  position: relative;
-}
-
-.bars::before,
-.bars::after {
-  content: "";
-  position: absolute;
-  left: 0;
-}
-
-.bars::before {
-  top: -6px;
-}
-
-.bars::after {
-  top: 6px;
-}
-
-.menu-toggle[aria-expanded="true"] .bars {
-  background: transparent;
-}
-
-.menu-toggle[aria-expanded="true"] .bars::before {
-  top: 0;
-  transform: rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] .bars::after {
-  top: 0;
-  transform: rotate(-45deg);
-}
-
 .toad-controls {
   display: inline-flex;
   align-items: center;
+  flex: none;
 }
 
 .toad-tab {
@@ -287,6 +199,7 @@ main {
   padding: 0.3rem 0.95rem 0.3rem 0.8rem;
   color: var(--text);
   font-size: 0.85rem;
+  white-space: nowrap;
 }
 
 .toad-customize-btn:hover,
@@ -803,9 +716,6 @@ html[data-toad="off"] .knob {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bars,
-  .bars::before,
-  .bars::after,
   .btn,
   .collection,
   .art-grid a {
@@ -823,10 +733,6 @@ html[data-toad="off"] .knob {
       box-shadow 0.3s ease;
   }
 
-  .nav a::after {
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
   .btn-arrow {
     transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -838,7 +744,7 @@ html[data-toad="off"] .knob {
 }
 
 .hero {
-  padding: clamp(3.2rem, 8vw, 5.5rem) 0 clamp(1.5rem, 4vw, 2.4rem);
+  padding: clamp(3.6rem, 9vw, 6.4rem) 0 clamp(2.6rem, 6.5vw, 4.4rem);
 }
 
 .kicker {
@@ -873,9 +779,10 @@ html[data-toad="off"] .knob {
 }
 
 .lede {
-  margin: 1rem 0 0;
+  margin: 1.15rem 0 0;
   max-width: 36rem;
   font-size: 1.2rem;
+  line-height: 1.55;
 }
 
 .feature {
@@ -883,10 +790,10 @@ html[data-toad="off"] .knob {
   isolation: isolate;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.25rem;
+  gap: clamp(1.25rem, 2.4vw, 1.65rem);
   align-items: start;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  margin-bottom: clamp(3rem, 7vw, 5rem);
+  padding: clamp(1.4rem, 3.2vw, 2.15rem);
+  margin-bottom: 0;
   background: linear-gradient(180deg, rgba(16, 26, 22, 0.92), rgba(10, 14, 12, 0.72));
   border: 1px solid var(--line);
   border-radius: 24px;
@@ -905,7 +812,7 @@ html[data-toad="off"] .knob {
 }
 
 .display {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.95rem;
   font-family: var(--display);
   font-weight: 400;
   font-synthesis: none;
@@ -917,8 +824,9 @@ html[data-toad="off"] .knob {
 }
 
 .tagline {
-  margin: 0 0 0.9rem;
+  margin: 0;
   font-size: 1.08rem;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
@@ -970,24 +878,37 @@ html:not(.has-motion) .btn-primary:active {
   border-radius: 18px;
   overflow: hidden;
   border: 1px solid var(--line);
-  background: #0c100e;
+  background: #070908;
 }
 
-.shot img {
+.play-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 28rem;
+  background: #070908;
+  overflow: hidden;
+}
+
+.play-frame iframe {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  border: 0;
+  background: #070908;
+  color-scheme: dark;
+  opacity: 0;
 }
 
-.shot a {
-  display: block;
-  color: inherit;
+.play-frame iframe.is-ready {
+  opacity: 1;
 }
 
-.shot figcaption {
+.play-open {
   position: absolute;
-  left: 0.8rem;
-  bottom: 0.8rem;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
   background: #070908;
   color: var(--green);
   border: 1px solid rgba(214, 255, 74, 0.45);
@@ -995,29 +916,45 @@ html:not(.has-motion) .btn-primary:active {
   padding: 0.28rem 0.7rem;
   font-size: 0.82rem;
   font-weight: 700;
-  pointer-events: none;
+  text-decoration: none;
+}
+
+.play-open:hover {
+  color: #e7ff8a;
+}
+
+.play-open-short {
+  display: none;
 }
 
 .about,
 .archive {
-  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(3.15rem, 7vw, 5.1rem);
+  padding-bottom: clamp(3.15rem, 7vw, 5.1rem);
+  border-top: 1px solid var(--line);
+}
+
+.about {
+  margin-top: clamp(3.15rem, 7vw, 5.1rem);
 }
 
 .archive h2 {
   max-width: 16ch;
-  margin-bottom: 1rem;
+  margin: 0.15rem 0 1.45rem;
 }
 
 .about .kicker {
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.95rem;
 }
 
 .about-copy {
-  max-width: 40rem;
+  max-width: 38rem;
 }
 
 .about-copy p {
-  margin: 0 0 0.85rem;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.65;
 }
 
 .section-intro {
@@ -1029,7 +966,7 @@ html:not(.has-motion) .btn-primary:active {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.15rem;
 }
 
 .collection {
@@ -1139,7 +1076,7 @@ html:not(.has-motion) .btn-primary:active {
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--line);
-  padding: 1.4rem 0 2rem;
+  padding: 1.85rem 0 2.35rem;
 }
 
 .footer-bar {
@@ -1228,42 +1165,36 @@ html:not(.has-motion) .btn-primary:active {
 }
 
 @media (max-width: 720px) {
-  .menu-toggle {
-    display: inline-flex;
+  .shot {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
   }
 
-  .nav {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: calc(var(--pad) * -1);
-    right: calc(var(--pad) * -1);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.2rem;
-    padding: 0.4rem var(--pad) 0.9rem;
-    background: #070908;
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 18px 32px rgba(0, 0, 0, 0.45);
-  }
-
-  .nav.is-open {
-    display: flex;
-  }
-
-  .nav a {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
+  .play-frame {
     width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    aspect-ratio: 9 / 16;
+    min-height: 34rem;
+    max-height: 76vh;
   }
 
-  .nav a::after {
-    bottom: 0.45rem;
+  .play-open {
+    top: 0.55rem;
+    right: 0.55rem;
+    font-size: 0.75rem;
   }
 
-  .toad-controls {
-    order: 2;
+  .play-open-full {
+    display: none;
+  }
+
+  .play-open-short {
+    display: inline;
   }
 
   .toad-customize-btn {
@@ -1271,9 +1202,25 @@ html:not(.has-motion) .btn-primary:active {
     padding-right: 0.8rem;
     font-size: 0.8rem;
   }
+}
 
-  .menu-toggle {
-    order: 3;
+@media (max-width: 380px) {
+  .header-bar {
+    gap: 0.55rem;
+  }
+
+  .wordmark {
+    font-size: 1.05rem;
+  }
+
+  .toad-toggle {
+    padding: 0.3rem 0.45rem;
+  }
+
+  .toad-customize-btn {
+    padding-left: 0.55rem;
+    padding-right: 0.62rem;
+    font-size: 0.76rem;
   }
 }
 
@@ -1341,7 +1288,17 @@ html.has-motion .btn-primary:active {
   scale: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .play-frame iframe {
+    transition: opacity 0.35s ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .play-frame iframe {
+    transition: none;
+  }
+
   .collection:hover,
   .art-grid a:hover,
   .footer-links a:hover,
@@ -1358,7 +1315,6 @@ html.has-motion .btn-primary:active {
   .switch,
   .knob,
   .btn-arrow,
-  .nav a::after,
   .footer-links a,
   .collection,
   .art-grid a,

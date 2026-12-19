@@ -399,7 +399,7 @@
     var toggle = document.getElementById("toad-toggle");
     if (toggle) {
       toggle.setAttribute("aria-pressed", on ? "true" : "false");
-      toggle.setAttribute("aria-label", on ? "Hide the cursor toad" : "Show the cursor toad");
+      toggle.setAttribute("aria-label", on ? "Hide the cursor Nekoad" : "Show the cursor Nekoad");
     }
   }
 

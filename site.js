@@ -2,15 +2,13 @@
   var root = document.documentElement;
   var toggle = document.getElementById("toad-toggle");
   var customizeBtn = document.getElementById("toad-customize-btn");
-  var nav = document.getElementById("site-nav");
-  var menu = document.getElementById("menu-toggle");
   var KEY = "toad-companion";
 
   function setToad(on, persist) {
     root.dataset.toad = on ? "on" : "off";
     if (toggle) {
       toggle.setAttribute("aria-pressed", on ? "true" : "false");
-      toggle.setAttribute("aria-label", on ? "Hide the cursor toad" : "Show the cursor toad");
+      toggle.setAttribute("aria-label", on ? "Hide the cursor Nekoad" : "Show the cursor Nekoad");
     }
     if (window.onekoCompanion) {
       if (on) window.onekoCompanion.start();
@@ -23,12 +21,6 @@
         /* Preference still applies for this visit. */
       }
     }
-  }
-
-  function setMenu(open) {
-    if (!nav || !menu) return;
-    nav.classList.toggle("is-open", open);
-    menu.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
   setToad(root.dataset.toad !== "off", false);
@@ -44,28 +36,6 @@
       if (window.onekoCompanion && typeof window.onekoCompanion.openCustomize === "function") {
         window.onekoCompanion.openCustomize();
       }
-    });
-  }
-
-  if (menu && nav) {
-    menu.addEventListener("click", function () {
-      setMenu(!nav.classList.contains("is-open"));
-    });
-
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        setMenu(false);
-      });
-    });
-
-    document.addEventListener("click", function (event) {
-      if (!nav.classList.contains("is-open")) return;
-      if (nav.contains(event.target) || menu.contains(event.target)) return;
-      setMenu(false);
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setMenu(false);
     });
   }
 

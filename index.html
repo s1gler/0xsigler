@@ -28,17 +28,15 @@
   <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
   <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
 
-  <link rel="stylesheet" href="styles.css?v=motion-pass">
+  <link rel="stylesheet" href="styles.css?v=nekoad-embed">
   <script>
     (function () {
       try {
         var saved = localStorage.getItem("toad-companion");
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var fine = window.matchMedia("(pointer: fine)").matches;
-        var on = saved === "on" || (saved !== "off" && fine && !reduce);
+        var on = saved === "on";
         document.documentElement.dataset.toad = on ? "on" : "off";
       } catch (err) {
-        document.documentElement.dataset.toad = "on";
+        document.documentElement.dataset.toad = "off";
       }
     })();
   </script>
@@ -49,23 +47,14 @@
   <header class="site-header">
     <div class="header-bar wrap">
       <a class="wordmark" href="#top"><span class="accent">0x</span>sigler</a>
-      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav">
-        <span class="sr-only">Menu</span>
-        <span class="bars" aria-hidden="true"></span>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#archive">Archive</a>
-      </nav>
       <div class="toad-controls">
-        <div class="toad-tab" role="group" aria-label="Cursor toad">
-          <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="true" aria-label="Hide the cursor toad">
+        <div class="toad-tab" role="group" aria-label="Cursor Nekoad">
+          <button type="button" class="toad-toggle" id="toad-toggle" aria-pressed="false" aria-label="Show the cursor Nekoad">
             <span class="switch" aria-hidden="true"><span class="knob"></span></span>
           </button>
           <span class="toad-tab-sep" aria-hidden="true"></span>
-          <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize" aria-label="Customize toad">
-            Toad
+          <button type="button" class="toad-customize-btn" id="toad-customize-btn" aria-haspopup="dialog" aria-controls="toad-customize" aria-label="Customize Nekoad">
+            Nekoad
           </button>
         </div>
       </div>
@@ -86,16 +75,16 @@
       </div>
 
       <figure class="shot">
-        <a href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">
-          <img
-            src="media/nekoadz/numba.jpg"
-            width="1400"
-            height="788"
-            alt="Play Numba Go Up, a neon arcade cabinet in a dark room."
-            decoding="async"
-            fetchpriority="high">
-        </a>
-        <figcaption>Numba Go Up</figcaption>
+        <div class="play-frame">
+          <iframe
+            src="https://nekoadz.vercel.app/numbergoup"
+            title="Numba Go Up, the Nekoadz start screen"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="fullscreen; pointer-lock"
+            onload="this.classList.add('is-ready')"></iframe>
+          <a class="play-open" href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer"><span class="play-open-full">Numba Go Up</span><span class="play-open-short">Open</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
       </figure>
 
       <div class="feature-cta">
@@ -265,8 +254,8 @@
     </div>
   </footer>
 
-  <script src="nekoadz/companion.js?v=spawn-cycle" defer></script>
-  <script src="site.js?v=motion-pass" defer></script>
+  <script src="nekoadz/companion.js?v=nekoad-off" defer></script>
+  <script src="site.js?v=nekoad-embed" defer></script>
   <script async src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js" integrity="sha384-rVNbiu5RyqVMla9qSIxxjT+ZfjWVul+pERGTqwEBgQRRHfZT+2md5BvDpQ11LFIs" crossorigin="anonymous" onload="window.startSiteMotion && window.startSiteMotion()"></script>
 </body>
 </html>
