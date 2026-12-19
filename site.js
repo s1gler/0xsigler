@@ -8,7 +8,7 @@
     root.dataset.toad = on ? "on" : "off";
     if (toggle) {
       toggle.setAttribute("aria-pressed", on ? "true" : "false");
-      toggle.setAttribute("aria-label", on ? "Hide the cursor toad" : "Show the cursor toad");
+      toggle.setAttribute("aria-label", on ? "Hide the cursor Nekoad" : "Show the cursor Nekoad");
     }
     if (window.onekoCompanion) {
       if (on) window.onekoCompanion.start();
