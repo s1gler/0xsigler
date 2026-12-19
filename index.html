@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://s1gler.github.io/0xsigler/media/og.jpg">
   <meta name="twitter:image:alt" content="0xsigler, with a green pixel toad and the word Nekoadz.">
 
-  <link rel="stylesheet" href="styles.css?v=arcade-cabinet">
+  <link rel="stylesheet" href="styles.css?v=nekoad-embed">
   <script>
     (function () {
       try {
@@ -74,27 +74,17 @@
         <p class="tagline">Small, warty, amphibious creatures that slipped a tyrant's pond and kept walking until they found a cursor to sit beside.</p>
       </div>
 
-      <!-- Arcade cabinet mesh: "Arcade Cabinet" by Red Fox / nokillnando, CC-BY-4.0.
-           https://sketchfab.com/3d-models/arcade-cabinet-492d0a1a2d9f42308e585446f2636528 -->
-      <figure class="shot" id="nekoadz-cabinet">
-        <a class="shot-fallback" href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">
-          <img
-            src="media/nekoadz/numba.jpg"
-            width="1400"
-            height="788"
-            alt="Play Numba Go Up, a neon arcade cabinet in a dark room."
-            decoding="async"
-            fetchpriority="high">
-        </a>
-        <div class="arcade-stage" hidden>
-          <canvas class="arcade-view" tabindex="0" aria-label="Nekoadz arcade cabinet. Drag to rotate. Tap the screen or press Space to play Numba Go Up."></canvas>
-          <canvas class="arcade-game" width="320" height="240" aria-hidden="true"></canvas>
-          <p class="arcade-hint"><span class="hint-desk">Play · Arrow keys · Drag to rotate</span><span class="hint-mob">Tap to play · Drag to rotate</span></p>
+      <figure class="shot">
+        <div class="play-frame">
+          <iframe
+            src="https://nekoadz.vercel.app/numbergoup"
+            title="Numba Go Up, the Nekoadz start screen"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="fullscreen; pointer-lock"
+            onload="this.classList.add('is-ready')"></iframe>
+          <a class="play-open" href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer"><span class="play-open-full">Numba Go Up</span><span class="play-open-short">Open</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <figcaption>
-          <a href="https://nekoadz.vercel.app/numbergoup" target="_blank" rel="noopener noreferrer">Numba Go Up<span class="sr-only"> (opens in a new tab)</span></a>
-        </figcaption>
-        <p class="sr-only">Cabinet model by Red Fox / nokillnando, CC-BY-4.0. https://sketchfab.com/3d-models/arcade-cabinet-492d0a1a2d9f42308e585446f2636528</p>
       </figure>
 
       <div class="feature-cta">
@@ -264,17 +254,8 @@
     </div>
   </footer>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    }
-  }
-  </script>
   <script src="nekoadz/companion.js?v=nekoad-off" defer></script>
-  <script src="site.js?v=arcade-cabinet" defer></script>
-  <script type="module" src="nekoadz/arcade.js?v=cabinet-glb"></script>
+  <script src="site.js?v=nekoad-embed" defer></script>
   <script async src="https://cdn.jsdelivr.net/npm/motion@15.0.3/dist/motion.js" integrity="sha384-rVNbiu5RyqVMla9qSIxxjT+ZfjWVul+pERGTqwEBgQRRHfZT+2md5BvDpQ11LFIs" crossorigin="anonymous" onload="window.startSiteMotion && window.startSiteMotion()"></script>
 </body>
 </html>
